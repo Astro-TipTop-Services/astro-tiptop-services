@@ -47,7 +47,8 @@ from tiptop.tiptop import baseSimulation
 sim = baseSimulation(path, parametersFile, outputDir, outputFile,
                      doConvolve=True, doPlot=False, addSrAndFwhm=True,
                      verbose=False, getHoErrorBreakDown=False,
-                     savePSDs=False, ensquaredEnergy=False, eeRadiusInMas=50)
+                     savePSDs=False, ensquaredEnergy=False, eeRadiusInMas=50,
+                     exactMultiWavelengthPSD=False)
 ```
 
 <details>
@@ -65,6 +66,7 @@ sim = baseSimulation(path, parametersFile, outputDir, outputFile,
 - **savePSDs** (_bool_, optional, default: `False`) — If `True`, saves the PSD in the output FITS file.
 - **ensquaredEnergy** (_bool_, optional, default: `False`) — If `True`, computes ensquared energy instead of encircled energy.
 - **eeRadiusInMas** (_float_, optional, default: `50`) — Radius in mas for the encircled/ensquared energy computation.
+- **exactMultiWavelengthPSD** (_bool_, optional, default: `False`) — One exact PSD grid per science wavelength (see [`overallSimulation`](#overallSimulation)). _Since TipTop v1.6.0._
 
 </details>
 
@@ -106,7 +108,8 @@ Populated after `computeMetrics()`:
 The function accepts several optional arguments to enable or disable specific features and select desired outputs.
 
 ```python
-tiptop.overallSimulation(path2param, parametersFile, outputDir, outputFile, doConvolve=True, doPlot=False, returnRes=False, returnMetrics=False, addSrAndFwhm=True, verbose=False, getHoErrorBreakDown=False, ensquaredEnergy=False, eeRadiusInMas=50, savePSDs=False, saveJson=False, gpuIndex=0)
+tiptop.overallSimulation(path2param, parametersFile, outputDir, outputFile, doConvolve=True, doPlot=False, returnRes=False, returnMetrics=False, addSrAndFwhm=True, verbose=False, getHoErrorBreakDown=False, ensquaredEnergy=False, eeRadiusInMas=50, savePSDs=False, saveJson=False, gpuIndex=0,
+                          exactMultiWavelengthPSD=False)
 ```
 
 <details>
@@ -144,6 +147,8 @@ tiptop.overallSimulation(path2param, parametersFile, outputDir, outputFile, doCo
 
 - **gpuIndex** (_int_, optional, default: `0`) — Target GPU device index.
 
+- **exactMultiWavelengthPSD** (_bool_, optional, default: `False`) — With more than one science wavelength, computes one exact PSD grid per wavelength, so that each PSF is identical to a single-wavelength run. If `False`, all wavelengths share one approximate grid. Memory and computing time grow roughly with the number of wavelengths, since the HO PSD (reconstructor and controller included) is computed once per wavelength. _Since TipTop v1.6.0._
+
 ⚠️ **Note:** If `returnMetrics=True` or `returnRes=True`, no FITS file is written.
 
 </details>
@@ -162,6 +167,42 @@ The return value depends on which flags are set:
 
 </details>
 
+
+---
+
+## 📍 gpuSelect {#gpuSelect}
+
+`tiptop.tiptop.gpuSelect` selects the GPU used by P3 and MASTSEL. It has no effect if neither package runs on the GPU. `overallSimulation` and the asterism-selection functions call it for you through their `gpuIndex` argument.
+
+```python
+from tiptop.tiptop import gpuSelect
+gpuSelect(1)   # use the second GPU
+```
+
+- **gpuIndex** (_int_, required) — GPU index. If it is larger than the last available index, a warning is printed and the current device is kept.
+
+To run P3 or MASTSEL on the CPU, see [Choosing CPU or GPU for each package](/docs/general/installation#mixed-backends).
+
+---
+
+## 📍 Asterism selection functions {#asterism}
+
+These functions are documented in detail in the **Asterism selection** section:
+
+| Function | Purpose | Documentation |
+| --- | --- | --- |
+| `asterismSelection` | Evaluate the NGS asterisms of the `[ASTERISM_SELECTION]` section (requires a LO loop). | [Running selections](/docs/aquila/running_selection) |
+| `hoAsterismSelection` | Evaluate HO asterisms of the `[HO_ASTERISM_SELECTION]` section, with P3 only (no LO). | [Running selections](/docs/aquila/running_selection) |
+| `reloadAsterismSelection` | Reload the `.npy` results of a previous `asterismSelection` run. | [Running selections](/docs/aquila/running_selection) |
+| `generateHeuristicModel` | Run `asterismSelection`, then fit (and optionally test) a heuristic model of the asterism metrics. | [Heuristic models](/docs/aquila/heuristic_models) |
+
+---
+
+## 📍 Atmospheric profiles {#atmoProfile}
+
+The module `tiptop.atmoProfile` (since v1.6.0) generates parametric Cn² profiles for a given isoplanatic angle θ₀ and/or ground-layer fraction: `generateProfile`, `logGrid`, `layerWind`, `theta0FromProfile`, `seeingToR0`, `r0ToSeeing`.
+
+See the dedicated page: [**Atmospheric profiles**](/docs/orion/atmo_profiles).
 
 <!-- tiptop.tiptopUtils.**plot_directions**: Polar plot with science and GS (sources_HO and sources_LO) directions
 ```python

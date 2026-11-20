@@ -90,7 +90,7 @@ Detailed descriptions of each section are provided below.
 | :--------------- |:---------------|:---------------:|:---------------|
 | `Seeing` | Yes,  unless `r0_value` given | `float` | Set the seeing at Zenith in **_[arcsec]_**. Used to compute `r0` as `r0 = 0.976 × λ / Seeing(rad)`. If not set, **TipTop** uses `r0_value`. |
 | `r0_value` | Yes, unless `Seeing` given | `float` | Set the atmosphere Fried parameter `r0` in **[meters]**. Used directly if `Seeing` is not provided. |
-| `Wavelenght` | No/Yes if LO | `float` | _Default_: `500e-9` <br /> Wavelength at which the atmospheric statistics are defined (in meters). <br /> _Warning:_ Mandatory and no default if LO section is used.|
+| `Wavelength` | No/Yes if LO | `float` | _Default_: `500e-9` <br /> Wavelength at which the atmospheric statistics are defined (in meters). <br /> _Warning:_ Mandatory and no default if LO section is used.|
 | `L0` | No/Yes if LO | `float` | _Default_: `25.0` <br /> Outer Scale of the atmosphere in meters. <br />_Warning:_ Mandatory and no default if LO section is used.|
 | `Cn2Weights` | No/Yes if LO | `list of float` | _Default_: `[1.0]` <br /> Relative contribution of each layer. The sum of all the list element must be 1. Must have the same length as `Cn2Heights`, `WindSpeed` and `WindDirection`. <br /> _Warning_: required if `Cn2Heights`, `WindSpeed` or `WindDirection` are defined. <br /> _Warning_: extremely confusing error message if absent when it must be defined. |
 | `Cn2Heights` | No/Yes if LO | `list of float` | _Default_: `[0.0]` <br /> Altitude of layers in **_[meters]_**. Must have the same length as `Cn2Weights`, `WindSpeed` and `WindDirection`. <br /> _Warning_: required if `Cn2Weights`, `WindSpeed` or `WindDirection` are defined. <br /> _Warning_: extremely confusing error message if absent when it must be defined.|
@@ -170,6 +170,8 @@ Note that the coordinates (Zenith and Azimuth) of the NGSs are the same of the `
 | `PixelScale` | Yes | `float` | Pixel/spaxel scale in **_milliarcsec_**. <br />  _Warning_: confusing error message if missing. |
 | `FieldOfView` | Yes | `integer` | Field of view of the camera in pixel/spaxel. If -1 the automatic choice uses the maximum between twice the AO-corrected size and twice the seeing. <br /> _Warning_: confusing error message if missing. |
 | `Super_Sampling` | No | `float`| Desired radial interpolation sampling step in **_milliarcsec_**. <br /> If provided, TipTop performs a 2D polar interpolation of the PSF to produce a radial profile resampled at the requested scale. |
+| `PixelResponse` | No | `bool` | _Default_: `False` (PSFs point-sampled at the pixel centres). <br /> If `True`, the science, open-loop and diffraction-limited PSFs are integrated over the square detector pixel (OTF multiplied by `sinc(PixelScale·fx)·sinc(PixelScale·fy)`). FWHM and EE then include the pixel. The Strehl ratio uses a diffraction-limited reference integrated over the pixel too, so it stays close to the point-sampled one for `PixelScale` ≤ λ/D; for coarser pixels the point-sampled Strehl is biased high by aliasing, the pixel-integrated one is not. <br /> _Must be written_ `True` _or_ `False` _(capitalised)_. _Since TipTop v1.7.0._ |
+| `PerfectCoronagraph` | No | `bool` | _Default_: `False`. <br /> If `True`, the PSF cube contains the long-exposure image behind a **perfect coronagraph** (Cavarroc et al. 2006: the projection of the field on the pupil mode is removed in every frame), computed exactly for a Gaussian residual phase. <br /> Units: fraction of the stellar flux in the field of view per pixel, so `contrast = image / PSF peak` (the PSF peak is SR times the peak of the diffraction-limited PSF). Its sum is about 1 − SR. SR, FWHM and EE remain those of the PSF without coronagraph; the radial profiles are centred on the star and not renormalised. <br /> _Warning_: only without a LO loop (`[sensor_LO]`), without `jitter_FWHM` and without static aberrations (`ValueError` otherwise). It is an upper bound for a real coronagraph (no inner working angle): compared with a frame-by-frame coronagraph on end-to-end residuals, it agrees within 7 % beyond 0.5 λ/D and overestimates by 17–41 % inside. <br /> _Since TipTop v1.7.0._ |
 
 <p align="justify">
 
@@ -269,6 +271,9 @@ In the two following section we list the parameters that are specific to each wa
 | `Gain` | No | `float` | _Default_: `1` <br /> Camera gain. |
 | `Algorithm` | No | `string` | _Default_: `wcog` <br /> CoG computation algorithm. |
 | `addAliasError` | No | `bool` | _Default_: `False` <br /> Add aliasing error as a function of the spot size. |
+| `PathPupil` | No | `string` | _Default_: `''` <br /> Path to a `.fits` pupil map of the LO WFS, used for the PSFs of all its stars. Same convention as [`[telescope] PathPupil`](#telescope): the map spans `TelescopeDiameter` and is interpolated to `Resolution`. If neither `PathPupil` nor `ObscurationRatio` is set, the telescope pupil is used. _Since TipTop v1.7.1._ |
+| `PupilAngle` | No | `float` | _Default_: `0.0` <br /> Rotation of the `PathPupil` map in degrees. Requires `PathPupil` or `ObscurationRatio`. _Since TipTop v1.7.1._ |
+| `ObscurationRatio` | No | `float` | _Default_: none <br /> Central obstruction of an annular LO WFS pupil of diameter `TelescopeDiameter`, as a ratio of it. Cannot be combined with `PathPupil`. _Since TipTop v1.7.1._ |
 
 
 
@@ -304,6 +309,9 @@ In the two following section we list the parameters that are specific to each wa
 | `WindowRadiusWCoG` | Yes | `integer` or `string` |  _Default_: `1` <br /> Radius in pixel of the HWHM of the weights map of the weighted CoG the global focus WFS pixels. <br /> _Warning_: if set to `'optimize'`, **TipTop** tests every integer radius from 1 to half the WFS sub-aperture grid and keeps the one that minimizes the noise-equivalent variance (variance / optical gain²), i.e. the LO residual. This is the optimal choice when the loop gain is also set to `'optimize'`; with a fixed loop gain the same criterion is used but is not guaranteed to be optimal, so a numeric value can be set instead. _Changed in MASTSEL v1.7.0 / TipTop v1.8.0: previously the radius was the closest integer to half the PSF FWHM._ |
 | `ThresholdWCoG` | Yes | `float` |  _Default_: `0.0` <br /> Threshold Number of pixels for windowing the global focus WFS pixels. |
 | `NewValueThrPix` | Yes | `float` |  _Default_: `0.0` <br /> New value for pixels lower than threshold. |
+| `PathPupil` | No | `string` | _Default_: `''` <br /> Path to a `.fits` pupil map of the focus WFS, used for the PSFs of all its stars. Same convention as [`[telescope] PathPupil`](#telescope): the map spans `TelescopeDiameter` and is interpolated to `Resolution`. If neither `PathPupil` nor `ObscurationRatio` is set, the pupil of `[sensor_LO]` (itself the telescope pupil by default) is used. _Since TipTop v1.7.1._ |
+| `PupilAngle` | No | `float` | _Default_: `0.0` <br /> Rotation of the `PathPupil` map in degrees. Requires `PathPupil` or `ObscurationRatio`. _Since TipTop v1.7.1._ |
+| `ObscurationRatio` | No | `float` | _Default_: none <br /> Central obstruction of an annular focus WFS pupil of diameter `TelescopeDiameter`, as a ratio of it. Cannot be combined with `PathPupil`. _Since TipTop v1.7.1._ |
 <!-- | `Binning` | No | `integer` | _Default_: `1` <br /> Binning factor of the detector. |
 | `SpotFWHM` | No | `list of list of int` | _Default_: `[[0.0,0.0]]` <br /> Focus spot scale in **_[mas]_**. |
 | `Gain` | No | `float` | _Default_: `1` <br /> Camera gain. |

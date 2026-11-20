@@ -62,6 +62,7 @@ const sidebars = {
         'orion/howtosetuplaunchfile',
         'orion/aoinstruments',
         'orion/useful_scripts',
+        'orion/atmo_profiles',
         'orion/api_reference',
       ],
     },

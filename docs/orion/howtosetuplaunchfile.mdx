@@ -483,7 +483,8 @@ The same pattern works for any parameter in `my_data_map`, for example `sim.my_d
 ```python
 sim = baseSimulation(path2param, parametersFile, outputDir, outputFile, doConvolve=True, doPlot=False, 
                      addSrAndFwhm=True, verbose=False, getHoErrorBreakDown=False,
-                     savePSDs=False, ensquaredEnergy=False, eeRadiusInMas=50)
+                     savePSDs=False, ensquaredEnergy=False, eeRadiusInMas=50,
+                     exactMultiWavelengthPSD=False)
 ```
 
 <details>
@@ -501,6 +502,7 @@ sim = baseSimulation(path2param, parametersFile, outputDir, outputFile, doConvol
 - **savePSDs** (_bool_, optional, default: `False`) — If `True`, saves the PSD in the output FITS file.
 - **ensquaredEnergy** (_bool_, optional, default: `False`) — If `True`, computes ensquared energy instead of encircled energy.
 - **eeRadiusInMas** (_float_, optional, default: `50`) — Radius in mas for the encircled energy computation (if `ensquaredEnergy=True`, this is half the side of the square).
+- **exactMultiWavelengthPSD** (_bool_, optional, default: `False`) — One exact PSD grid per science wavelength (see [`overallSimulation`](#overallSimulation)). _Since TipTop v1.6.0._
 </details> 
 
 ## 📍 OverallSimulation function documentation {#overallSimulation}
@@ -542,6 +544,8 @@ The function accepts several optional arguments to enable or disable specific fe
 - **saveJson** (_bool_, optional, default: `False`) — If `True`, saves the PSF radial profile in a JSON file.
 
 - **gpuIndex** (_int_, optional, default: `0`) — Target GPU device index.
+
+- **exactMultiWavelengthPSD** (_bool_, optional, default: `False`) — With more than one science wavelength, computes one exact PSD grid per wavelength, so that each PSF is identical to a single-wavelength run. If `False`, all wavelengths share one approximate grid. Memory and computing time grow roughly with the number of wavelengths, since the HO PSD (reconstructor and controller included) is computed once per wavelength. _Since TipTop v1.6.0._
 
 ⚠️ **Note:** If `returnMetrics=True` or `returnRes=True`, no FITS file is written.
 

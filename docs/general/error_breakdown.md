@@ -93,6 +93,11 @@ depending on:
 All applied inside [`powerSpectrumDensity()`](https://github.com/astro-tiptop/P3/blob/v1.7.1/p3/aoSystem/fourierModel.py#L1088) before summation. <br/>
 _**TipTop** does not output a separate “tomography term” in HO breakdown (it only exists inside the spatio-temporal PSD)._
 
+:::info New in P3 v1.6.4
+- **LGS below turbulent layers** (e.g. Rayleigh LGS): layers at or above the LGS altitude cannot be sensed. They are now left **uncorrected** (full open-loop PSD, without piston filter) instead of entering the cone stretch 1/(1 − h/z), which diverges at h = z. Results with NGS or high-altitude (sodium) LGS are unchanged.
+- **Reduced sensing volume in MCAO**: the cone-effect term now also includes the parts of each science footprint that no LGS footprint covers inside the asterism: the **central hole**, the **gaps between discrete LGSs** and fully separated footprints, in addition to the part protruding beyond the asterism envelope.
+:::
+
 --- 
 
 ### ✔️ Chromatic error
@@ -174,7 +179,8 @@ After summing windshake, tomographic error, and propagated noise, **TipTop** con
 | | Chromatism | ✔️ | WFS/science λ refractive index mismatch |
 | | Differential Refraction | ✔️ | Wavelength + zenith angle anisoplanatism — rigorous Ciddor/Mathar model (since P3 v1.5.2) |
 | | Cone Effect | ✔️ | Layer stretching + volume loss PSD |
-| | LGS cone effect / MCAO volume | ✔️ | Dedicated PSD |
+| | LGS cone effect / MCAO volume | ✔️ | Dedicated PSD, including the central hole and the gaps between LGS footprints (since P3 v1.6.4) |
+| | LGS below turbulent layers (e.g. Rayleigh LGS) | ✔️ | Layers at or above the LGS left uncorrected (since P3 v1.6.4) |
 | | Telescope / Instrument Static | ⚙️ User | If user supplies static OTF/OPD maps |
 | | Extra PSD | ⚙️ User | Via optional [**extra error parameters**](/docs/orion/useful_scripts.mdx) |
 | **LO** | Windshake & vibrations | ⚙️ Optional | Requires PSD file ([`telescope.windPsdFile`](/docs/orion/parameterfiles.md)); only handled here when a dedicated LO loop is active — otherwise it's an HO-side term instead (see note in Section 2)|
@@ -214,7 +220,7 @@ When a TipTop simulation finishes, if the key word [`getHoErrorBreakDown`](/docs
 | **Spatio-temporal error**    | Combined reconstruction, anisoplanatism and servo-lag (loop bandwidth) contribution  | [`spatioTemporalPSD()`](https://github.com/astro-tiptop/P3/blob/v1.7.1/p3/aoSystem/fourierModel.py#L1641)       |
 | **Wind-shake error**         | Telescope/structure vibrations left uncorrected by the tip-tilt loop, from a measured vibration PSD.      | [`windShakePSD()`](https://github.com/astro-tiptop/P3/blob/v1.7.1/p3/aoSystem/fourierModel.py#L1592), only if [`windPsdFile`](/docs/orion/parameterfiles.md) is provided and no dedicated LO loop is active — otherwise this vibration term is handled by the LO module instead (Section 2).       | 
 | **Additionnal jitter**       | Extra image jitter specified by the user (FWHM in mas), converted to nm of WFE.   | derived from [`jitter_FWHM`](/docs/orion/useful_scripts.mdx).  |
-| **Mcao Cone**                | MCAO laser-guide-star cone effect: reduced WFS-sensing volume.    | [`mcaoWFsensConePSD()`](https://github.com/astro-tiptop/P3/blob/v1.7.1/p3/aoSystem/fourierModel.py#L2066), automatic in MCAO mode.  |
+| **Mcao Cone**                | MCAO laser-guide-star cone effect: reduced WFS-sensing volume, including the central hole and the gaps between LGS footprints.    | [`mcaoWFsensConePSD()`](https://github.com/astro-tiptop/P3/blob/v1.7.1/p3/aoSystem/fourierModel.py#L2066), automatic in MCAO mode.  |
 | **Extra error**              | Additional user-defined PSD budget added to the total HO PSD.   | [`extraErrorPSD()`](https://github.com/astro-tiptop/P3/blob/v1.7.1/p3/aoSystem/fourierModel.py#L2096) / [`extraError*`](/docs/orion/useful_scripts.mdx). |
 
 | Bottom lines  |Meaning  | Notes  |

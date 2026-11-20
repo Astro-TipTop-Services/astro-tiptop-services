@@ -167,6 +167,10 @@ const config = {
                 to: '/docs/orion/useful_scripts'
               },   
               {
+                label: 'Atmospheric profiles',
+                to: '/docs/orion/atmo_profiles',
+              },
+              {
                 label: 'API Reference',
                 to: '/docs/orion/api_reference',
               },

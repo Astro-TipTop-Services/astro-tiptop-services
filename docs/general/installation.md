@@ -95,6 +95,33 @@ If you have a GPU and want to take advantage of hardware acceleration, you can i
   nvidia-smi
   ```
 
+### Choosing CPU or GPU for each package {#mixed-backends}
+
+When CuPy is installed, **P3** (High-Order part) and **MASTSEL** (Low-Order part) both run on the GPU by default. Each package can be forced to run on the CPU with an environment variable, set **before** importing TipTop:
+
+| Variable | Effect |
+| --- | --- |
+| `P3_DISABLE_GPU=TRUE` | P3 runs on the CPU. |
+| `MASTSEL_DISABLE_GPU=TRUE` | MASTSEL runs on the CPU. |
+
+Since TipTop v1.6.0, the two packages can run on **different backends** (for example P3 on the GPU and MASTSEL on the CPU, useful when GPU memory is limited): TipTop converts the arrays between them automatically.
+
+```bash
+# Unix/macOS
+export MASTSEL_DISABLE_GPU=TRUE
+```
+
+```python
+# or in Python, before any TipTop import
+import os
+os.environ['MASTSEL_DISABLE_GPU'] = 'TRUE'
+from tiptop.tiptop import overallSimulation
+```
+
+To choose **which** GPU is used, see the `gpuIndex` argument of [`overallSimulation`](/docs/orion/api_reference#overallSimulation) or the [`gpuSelect`](/docs/orion/api_reference#gpuSelect) function.
+
+### GPU warm-up for service deployments {#gpu-warm-up}
+
 :::tip GPU warm-up for service deployments
 
 For long-running services where response latency matters, such as exposure-time calculators or observation-preparation tools, P3 supports optional **GPU warm-up**.

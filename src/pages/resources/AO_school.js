@@ -84,7 +84,7 @@ export default function UsersPage() {
             {/* Step 2 */}
             <h2 id="sanity-check">2) Minimal TIPTOP sanity check</h2>
             <p>
-              See <Link to="/docs/quickstart"><strong> TipTop Quickstart Tutorial  </strong></Link>.
+              See <Link to="/docs/orion/usage"><strong> TipTop Quickstart Tutorial  </strong></Link>.
             </p>
             <h2 id="notebook">3) Getting Started notebook</h2>
 

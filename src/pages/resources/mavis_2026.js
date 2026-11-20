@@ -690,7 +690,7 @@ export default function MAVIS2026Page() {
 
               <li>
 
-                <Link to="/docs/quickstart">
+                <Link to="/docs/orion/usage">
 
                   <strong>
                     TipTop Quickstart
@@ -790,7 +790,7 @@ export default function MAVIS2026Page() {
 
               <li>
 
-                <Link to="/docs/quickstart">
+                <Link to="/docs/orion/usage">
                   Quickstart
                 </Link>
 

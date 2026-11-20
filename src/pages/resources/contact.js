@@ -35,7 +35,7 @@ export default function ContactPage() {
                 padding: '1.5rem',
                 border: '1px solid #ddd',
                 borderRadius: '10px',
-                backgroundColor: '#f9f9f9',
+                backgroundColor: 'var(--tt-card)',
                 textAlign: 'center',
                 marginBottom: '1.5rem',
               }}
@@ -59,7 +59,7 @@ export default function ContactPage() {
                 padding: '1.5rem',
                 border: '1px solid #ddd',
                 borderRadius: '10px',
-                backgroundColor: '#f9f9f9',
+                backgroundColor: 'var(--tt-card)',
               }}
             >
               <h2>Technical issues</h2>

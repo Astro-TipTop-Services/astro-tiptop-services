@@ -1,50 +1,39 @@
-hello:
-  label: Hello
-  permalink: /hello
-  description: Hello tag description
-
-docusaurus:
-  label: Docusaurus
-  permalink: /docusaurus
-  description: Docusaurus tag description
-
 welcome:
   label: Welcome
   permalink: /welcome
-  description: Welcome tag description
+  description: Welcome messages and announcements about the Astro-TipTop Services platform.
 
 updates:
   label: Updates
   permalink: /updates
-  description: Updates tag description
+  description: Updates of the Astro-TipTop Services website and documentation.
 
 publications:
   label: Publications
   permalink: /publications
-  description: Publications tag description
+  description: Scientific publications and conference papers related to TipTop.
 
 NewRelease:
-  label: ReleaseUpdate
+  label: New release
   permalink: /ReleaseUpdate
-  description: NewRelease tag description
+  description: New releases of TipTop, P3 and MASTSEL.
 
 TipTop:
   label: TipTop
   permalink: /TipTop
-  description: TipTop tag description
+  description: News about TipTop, the analytical AO PSF simulator.
 
 p3:
-  label: p3
+  label: P3
   permalink: /p3
-  description: p3 tag description
+  description: News about P3, the high-order Fourier PSD model used by TipTop.
 
-mastel:
-  label: mastel
-  permalink: /mastel
-  description: mastel tag description
+mastsel:
+  label: MASTSEL
+  permalink: /mastsel
+  description: News about MASTSEL, the low-order (tip-tilt) model used by TipTop.
 
 ESO:
   label: ESO
   permalink: /ESO
-  description: ESO tag description
-
+  description: News related to ESO and its instruments.

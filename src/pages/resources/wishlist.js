@@ -34,7 +34,7 @@ export default function UsersPage() {
 {/* Main Content */}
           <div className="col col--7">
               <div style={{
-                backgroundColor: '#f0f8ff', 
+                backgroundColor: 'var(--tt-box-alice)', 
                 border: '2px solid #007acc', 
                 borderRadius: '8px',
                 padding: '20px',  

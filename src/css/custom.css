@@ -12,17 +12,59 @@
   border-bottom: 2px solid #ebeff3;
 }
 
-/* Dark theme
+/* Site colours used by pages and components (light theme) */
+:root {
+  --tt-page-bg: #ebeff3;
+  --tt-panel: #f0f0f0;
+  --tt-card: #f9f9f9;
+  --tt-box-blue: #eef9fd;
+  --tt-box-sky: #e8f4ff;
+  --tt-box-alice: #f0f8ff;
+  --tt-box-lime: #f1ffe8;
+  --tt-box-mint: #d1fae5;
+  --tt-box-ok: #e6ffe6;
+  --tt-box-bad: #ffe6e6;
+  --tt-box-warn: #fff3cd;
+  --tt-text-muted: #555;
+  --tt-text-soft: #666;
+  --tt-accent-text: #1b5083;
+}
+
+/* Dark theme: the navbar and footer keep the site navy blue */
 html[data-theme='dark'] {
-  --ifm-color-primary: #0f3661;
-} */
+  --ifm-color-primary: #7fb3ec;
+  --ifm-color-primary-dark: #5f9fe7;
+  --ifm-color-primary-darker: #4f95e4;
+  --ifm-color-primary-darkest: #2378d8;
+  --ifm-color-primary-light: #9fc7f1;
+  --ifm-color-primary-lighter: #afd1f4;
+  --ifm-color-primary-lightest: #dfecfa;
+  --ifm-background-color: #121a24;
+  --ifm-background-surface-color: #182230;
+  --ifm-navbar-background-color: #0f3661;
+
+  --tt-page-bg: #121a24;
+  --tt-panel: #1b2633;
+  --tt-card: #1b2633;
+  --tt-box-blue: #13303d;
+  --tt-box-sky: #14283f;
+  --tt-box-alice: #16283a;
+  --tt-box-lime: #1d2e18;
+  --tt-box-mint: #12352a;
+  --tt-box-ok: #163a1b;
+  --tt-box-bad: #45201f;
+  --tt-box-warn: #43380f;
+  --tt-text-muted: #b3bcc8;
+  --tt-text-soft: #a5afbb;
+  --tt-accent-text: #8cc4ff;
+}
 
 .home-page {
   background-color: #0f3661;  
 }
 
 body {
-  background-color: #ebeff3;  
+  background-color: var(--tt-page-bg);
 }
 
 .navbar a:hover {

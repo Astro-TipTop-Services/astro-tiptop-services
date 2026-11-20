@@ -441,7 +441,7 @@ export default function IniGenerator() {
   ///////////////////////////////////////////////////
   //*********************DISPLAY********************/
   return (
-    <div style={{ border: '1px solid #9dd6e8', padding: 16, margin: '20px 0', backgroundColor: '#eef9fd' }}>
+    <div style={{ border: '1px solid #9dd6e8', padding: 16, margin: '20px 0', backgroundColor: 'var(--tt-box-blue)' }}>
       <h3> 💻 .ini Parameter File Generator - <Link to="/docs/orion/aoinstruments">For Available AO Instruments</Link> <br/> 🔵SCAO mode</h3>
 
       <label>
@@ -485,7 +485,7 @@ export default function IniGenerator() {
             }}
             style={{ marginLeft: 10 }}
           />
-          <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: '#555' }}>
+          <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: 'var(--tt-text-muted)' }}>
             ℹ️ the angle between the telescope's pointing direction and the zenith
           </span>
         </label>
@@ -508,7 +508,7 @@ export default function IniGenerator() {
             }}
             style={{ marginLeft: 10 }}
           />
-          <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: '#555' }}>
+          <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: 'var(--tt-text-muted)' }}>
             ℹ️ defined at Zenith (<code>[Telescope] ZenithAngle = 0</code>)
           </span>
         </label>
@@ -542,7 +542,7 @@ export default function IniGenerator() {
              ))}
           </select>
           {selectedBand && (
-          <span style={{ marginLeft: '10px', color: '#555' }}>
+          <span style={{ marginLeft: '10px', color: 'var(--tt-text-muted)' }}>
             λ = {wavelengthByBand[selectedBand] * 1e9} nm
           </span>
           )}
@@ -558,7 +558,7 @@ export default function IniGenerator() {
             />
             Auto-update <code>PixelScale</code> to satisfy Nyquist sampling <br/>
           </label>
-          <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: '#555' }}>
+          <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: 'var(--tt-text-muted)' }}>
             ℹ️ If <code>PixelScale &gt; λ<sub>science</sub>/(2D)</code>, it is automatically set to <code>⌊λ<sub>science</sub>/(2D)⌋</code> mas.
           </span>
         </div> */}
@@ -915,7 +915,7 @@ export default function IniGenerator() {
         <h4>Generated .ini configuration file:</h4>
           <div
             style={{
-              background: '#f0f0f0',
+              background: 'var(--tt-panel)',
               padding: 10,
               maxHeight: '800px',
               maxWidth: '700px',

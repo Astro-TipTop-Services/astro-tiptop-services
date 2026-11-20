@@ -52,10 +52,9 @@ const config = {
           sidebarPath: './sidebars.js',
           remarkPlugins: [require('remark-math')],
           rehypePlugins: [require('rehype-katex')],
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          // editUrl:
-          //   'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+          // "Edit this page" links to the site repository
+          editUrl:
+            'https://github.com/Astro-TipTop-Services/astro-tiptop-services/tree/main/',
         },
         blog: {
           showReadingTime: true,
@@ -88,6 +87,24 @@ const config = {
     },
   ],
 
+  themes: [
+    [
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      /** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
+      ({
+        hashed: true,
+        language: ['en'],
+        indexDocs: true,
+        indexBlog: true,
+        indexPages: false,
+        docsRouteBasePath: '/docs',
+        highlightSearchTermsOnTargetPage: true,
+        searchResultLimits: 8,
+        explicitSearchResultPath: true,
+      }),
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
@@ -96,8 +113,8 @@ const config = {
           { name: 'application-name', content: 'Astro TipTop Services' },
           { name: 'google-site-verification', content: 'xup3nZWe_TurfujsJeQWHBoOL5Vm1eEYYxLbfe1uWso' },
       ],
-      // Replace with your project's social card
-      image: 'img/logo_astro_tiptop.png',
+      // Social card (1200x630) shown when the site is shared (LinkedIn, Slack...)
+      image: 'img/social_card.jpg',
       navbar: {
         title: 'Astro-TipTop Services',
         logo: {
@@ -299,8 +316,8 @@ const config = {
         ],
       },
       colorMode: {
-        defaultMode: 'light',             
-        disableSwitch: true,             
+        defaultMode: 'light',
+        disableSwitch: false,
         respectPrefersColorScheme: false,
       },
       footer: {

@@ -719,10 +719,10 @@ export default function IniGenerator() {
   //*********************DISPLAY********************/
   return (
     <div style={{ border: '1px solid #9dd6e8', padding: 16, margin: '20px 0', 
-    backgroundColor: '#eef9fd' }}>
+    backgroundColor: 'var(--tt-box-blue)' }}>
       {/* <div style={{ 
         padding: '10px', 
-        backgroundColor: '#fff3cd', 
+        backgroundColor: 'var(--tt-box-warn)', 
         border: '1px solid #ffeeba', 
         borderRadius: '5px', 
         color: '#856404', 
@@ -768,7 +768,7 @@ export default function IniGenerator() {
             }}
             style={{ marginLeft: 10 }}
           />
-          <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: '#555' }}>
+          <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: 'var(--tt-text-muted)' }}>
             ℹ️ the angle between the telescope's pointing direction and the zenith
           </span>
         </label>
@@ -791,7 +791,7 @@ export default function IniGenerator() {
             }}
             style={{ marginLeft: 10 }}
           />
-          <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: '#555' }}>
+          <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: 'var(--tt-text-muted)' }}>
             ℹ️ defined at Zenith (<code>[Telescope] ZenithAngle = 0</code>)
           </span>
         </label>
@@ -809,7 +809,7 @@ export default function IniGenerator() {
           />
           Auto-update <code>PixelScale</code> to satisfy Nyquist sampling
         </label>
-        <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: '#555' }}>
+        <span style={{ marginLeft: '12px', fontSize: '0.9rem', color: 'var(--tt-text-muted)' }}>
           ℹ️ If <code>PixelScale &gt; λ<sub>science</sub>/(2D)</code>, it is automatically set to <code>⌊λ<sub>science</sub>/(2D)⌋</code> mas.
         </span>
       </div>
@@ -849,7 +849,7 @@ export default function IniGenerator() {
              ))}
           </select>
           {selectedBand && (
-          <span style={{ marginLeft: '10px', color: '#555' }}>
+          <span style={{ marginLeft: '10px', color: 'var(--tt-text-muted)' }}>
             λ = {wavelengthByBand[selectedBand] * 1e9} nm
           </span>
           )}
@@ -891,7 +891,7 @@ export default function IniGenerator() {
               fontWeight: 'bold',
               background: 'none',
               border: 'none',
-              color: '#666',
+              color: 'var(--tt-text-soft)',
               fontSize: '0.95em',
               padding: 0,
             }}
@@ -1279,8 +1279,8 @@ export default function IniGenerator() {
                   </table>
                   <div style={{ fontSize: '0.9em' }}>
                   <p>
-                    <span style={{ backgroundColor: '#e6ffe6', padding: '0 0.5em' }}>✅ Within range</span> &nbsp;<br />
-                    <span style={{ backgroundColor: '#ffe6e6', padding: '0 0.5em' }}>❌ Out of range</span>
+                    <span style={{ backgroundColor: 'var(--tt-box-ok)', padding: '0 0.5em' }}>✅ Within range</span> &nbsp;<br />
+                    <span style={{ backgroundColor: 'var(--tt-box-bad)', padding: '0 0.5em' }}>❌ Out of range</span>
                   </p>
                   <p>
                     <b>MICADO:</b> 40″ ≤ NGS ≤ 80″<br />
@@ -1338,7 +1338,7 @@ export default function IniGenerator() {
         <h4>Generated .ini configuration file:</h4>
             <div
             style={{
-              background: '#f0f0f0',
+              background: 'var(--tt-panel)',
               padding: 10,
               maxHeight: '800px',
               maxWidth: '700px',

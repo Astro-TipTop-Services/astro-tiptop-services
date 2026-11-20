@@ -97,7 +97,7 @@ print('  INI_BASENAME=', INI_BASENAME)
 print('  OUTPUT_DIR  =', OUTPUT_DIR)
 ```
 
-<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: '#D1FAE5' }}>
+<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: 'var(--tt-box-mint)' }}>
 Using configuration: <br/>
   SIMUL_NAME  = ERIStest <br/> 
   PARAMS_DIR  = astTest <br/>
@@ -143,7 +143,7 @@ t1 = perf_counter()
 
 print(f"Done in {t1 - t0:.1f} s")
 ```
-<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: '#D1FAE5' }}>
+<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: 'var(--tt-box-mint)' }}>
 Number of Fields: 10 <br/>
 
 total_skipped_fields:  0 <br/>
@@ -351,7 +351,7 @@ def summarize(simul, sr, fw, outdir: str, simul_name: str,
 ```
 </details>
 
-<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: '#D1FAE5' }}>
+<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: 'var(--tt-box-mint)' }}>
 === METRICS SHAPES === <br/>
   SR : (39, 1)<br/>
   FWHM: (39, 1)<br/>
@@ -500,7 +500,7 @@ print("Best asterism global index:", best_idx)
 ```
 </details>
 
-<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: '#D1FAE5' }}>
+<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: 'var(--tt-box-mint)' }}>
 ✅ Reusing step-2 metrics (in memory).. <br/>
 📝 Wrote INI (minimal): C:\Users\user\AppData\Local\Temp\tiptop_best_q8dtcqyv\ERISast10_best_ast.ini <br/>
 ✅ overallSimulation done.<br/>
@@ -538,7 +538,7 @@ print("FWHM per PSF:", fwhm_list, "(mas)")
 hdul.close()
 ```
 </details>
-<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: '#D1FAE5' }}>
+<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: 'var(--tt-box-mint)' }}>
 File: outputs\ERIStest_best.fits <br/>
 WL_NM=1650 nm | PIX_MAS=14.00 mas/px | n_psf=1 <br/>
 SR per PSF  : [0.50135] <br/>
@@ -612,7 +612,7 @@ for i in range(max_display):
 ```
 </details>
 
-<p style={{ backgroundColor: '#D1FAE5', textAlign:'center' }} > ![](/img/psf_eris_ast.png) </p>
+<p style={{ backgroundColor: 'var(--tt-box-mint)', textAlign:'center' }} > ![](/img/psf_eris_ast.png) </p>
 
 ## 5) Reload previously computed metrics
 Use this helper when you only need the arrays (e.g., for a dashboard or after a long run).
@@ -638,7 +638,7 @@ print('Reloaded arrays:',
       'FW' if fw is not None else '-', 
       'EE' if ee is not None else '-')
 ```
-<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: '#D1FAE5' }}>
+<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: 'var(--tt-box-mint)' }}>
 Number of Fields: 10 <br/>
 
 total_skipped_fields:  0 <br/>
@@ -677,7 +677,7 @@ if INI_BASENAME in ("ERISastRandom", "ERISast"):
         print('Heuristic model generated. You can now set heuristicModel in the INI to reuse it.')
 ```
 
-<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: '#D1FAE5' }}>
+<p style={{ fontFamily: "Consolas" ,  fontSize: '0.8rem',  backgroundColor: 'var(--tt-box-mint)' }}>
 (1795,) (1795,) <br/>
 Mean Absolute Error Train 12.527197111054319 <br/>
 Mean Relative Error Train 0.01709513279543673 <br/>

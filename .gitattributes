@@ -1,0 +1,26 @@
+# Normalise line endings: LF in the repository, native line endings in the working copy
+* text=auto
+
+# Text files
+*.ini   text
+*.md    text
+*.mdx   text
+*.js    text
+*.jsx   text
+*.ts    text
+*.tsx   text
+*.json  text
+*.css   text
+*.py    text
+*.sh    text eol=lf
+*.ps1   text eol=crlf
+
+# Binary files
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.fits  binary
+*.npy   binary
+*.ipynb text

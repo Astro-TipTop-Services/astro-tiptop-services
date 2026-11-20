@@ -10,7 +10,7 @@ const AuthorCard = ({ name, role, location, imgSrc, email, linkedin, bio}) => (
     padding: '1rem',
     border: '1px solid #ddd',
     borderRadius: '10px',
-    backgroundColor: '#f9f9f9',
+    backgroundColor: 'var(--tt-card)',
   }}>
     {imgSrc && (
       <img
@@ -158,7 +158,7 @@ export default function AboutPage() {
                 <div style={{
                   fontSize: '2.5rem',
                   fontWeight: 'bold',
-                  color: '#1b5083',
+                  color: 'var(--tt-accent-text)',
                   marginBottom: '0.75rem',
                   userSelect: 'none',
                 }}>

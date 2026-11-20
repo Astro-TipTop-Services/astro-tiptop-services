@@ -4,10 +4,70 @@
         <title>Astro-TipTop Services Blog</title>
         <link>https://astro-tiptop-services.github.io/astro-tiptop-services/blog</link>
         <description>Astro-TipTop Services Blog</description>
-        <lastBuildDate>Mon, 22 Jun 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 20 Nov 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[📢 TipTop v1.8.0, P3 v1.7.1 and MASTSEL v1.7.1 released!]]></title>
+            <link>https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1</link>
+            <guid>https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1</guid>
+            <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[TipTop v1.8.0, P3 v1.7.1 and MASTSEL v1.7.1 are now available! 🎉]]></description>
+            <content:encoded><![CDATA[<p><a href="https://github.com/astro-tiptop/TIPTOP/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">TipTop v1.8.0</a>, <a href="https://github.com/astro-tiptop/P3/releases/tag/v1.7.1" target="_blank" rel="noopener noreferrer">P3 v1.7.1</a> and <a href="https://github.com/astro-tiptop/MASTSEL/releases/tag/v1.7.1" target="_blank" rel="noopener noreferrer">MASTSEL v1.7.1</a> are now available! 🎉</p>
+<p>This post summarises everything released since TipTop v1.5.1 (TipTop 1.5.2 → 1.8.0, P3 1.6.3 → 1.7.1, MASTSEL 1.5.3 → 1.7.1): new physics and options, a much faster GPU pipeline, and a series of numerical fixes. <strong>Several of these fixes change the simulation outputs</strong>: please read the first section before comparing new results with older ones.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="️-results-have-changed">⚠️ Results have changed<a href="https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1#%EF%B8%8F-results-have-changed" class="hash-link" aria-label="Direct link to ⚠️ Results have changed" title="Direct link to ⚠️ Results have changed">​</a></h2>
+<p>The following changes make TipTop more accurate, but they modify the numbers you get for the same parameter file. Differences are usually small, but they can matter if you compare with simulations made with an earlier version.</p>
+<table><thead><tr><th>Change</th><th>Package</th><th>What is affected</th></tr></thead><tbody><tr><td>Diffraction-limited reference PSF computed as the true pupil autocorrelation, correct sampling for pixels coarser than λ/D, edge cases of FWHM/EE</td><td>P3 1.7.0</td><td><strong>Strehl ratio</strong> (the previous diffraction-limited peak was 1–2 % too high; with coarse pixels the Strehl could be strongly overestimated), FWHM, EE</td></tr><tr><td>Pupil sampled with its exact diameter (no rounding to an integer number of pixels)</td><td>TipTop 1.7.0</td><td>PSF peak and Strehl (up to ~2/N, N the pupil size in pixels)</td></tr><tr><td>Encircled energy reported at the radius of the disc of equal area</td><td>TipTop 1.7.0</td><td><strong>EE</strong> at small radii (previously overestimated by 5–30 % below 2–3 pixels)</td></tr><tr><td>NGS and focus-star PSF FWHM: undersampled PSFs are upsampled before the contour is measured</td><td>TipTop 1.8.0</td><td>LO residuals (noise term)</td></tr><tr><td>LO aliasing: diffraction-limited NGS PSF on the same grid as the NGS PSFs</td><td>TipTop 1.8.0</td><td>LO residuals</td></tr><tr><td>NGS/focus PSF pixel scale handled correctly with several science wavelengths</td><td>TipTop 1.8.0</td><td>LO residuals in multi-wavelength runs</td></tr><tr><td><code>WindowRadiusWCoG = 'optimize'</code> now picks the radius that minimises the noise-equivalent variance (see below)</td><td>MASTSEL 1.7.0</td><td>LO residuals when <code>'optimize'</code> is used</td></tr><tr><td><code>maskSA</code>: one array per star, so each NGS can have its own list of sub-apertures</td><td>MASTSEL 1.7.0</td><td>LO residuals when <code>maskSA</code> is used</td></tr><tr><td>x/y swap fixed in the SCAO anisoplanatism phase term</td><td>P3 1.6.3</td><td>Off-axis SCAO PSFs</td></tr><tr><td>Tomographic double piston filter, bright-WFS tomography and multi-entry <code>NoiseVariance</code> fixed</td><td>P3 1.6.4</td><td>Tomographic (LTAO/MCAO) PSDs</td></tr><tr><td>Open-loop PSF computed without piston filter</td><td>TipTop 1.6.0</td><td>Open-loop reference PSF</td></tr></tbody></table>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="-whats-new">✨ What's new<a href="https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1#-whats-new" class="hash-link" aria-label="Direct link to ✨ What's new" title="Direct link to ✨ What's new">​</a></h2>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="-new-options-in-the-parameter-file">🔭 New options in the parameter file<a href="https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1#-new-options-in-the-parameter-file" class="hash-link" aria-label="Direct link to 🔭 New options in the parameter file" title="Direct link to 🔭 New options in the parameter file">​</a></h3>
+<ul>
+<li><strong><code>PerfectCoronagraph</code></strong> (<code>[sensor_science]</code>, default <code>False</code>) — the PSF cube contains the long-exposure image behind a perfect coronagraph (Cavarroc et al. 2006), computed exactly for a Gaussian residual phase. SR, FWHM and EE remain those of the PSF without coronagraph. Available only without a LO loop (<code>[sensor_LO]</code>), without <code>jitter_FWHM</code> and without static aberrations.</li>
+<li><strong><code>PixelResponse</code></strong> (<code>[sensor_science]</code>, default <code>False</code>) — the science, open-loop and diffraction-limited PSFs are integrated over the square detector pixel (OTF multiplied by a sinc). FWHM and EE then include the pixel.</li>
+<li><strong><code>PathPupil</code>, <code>PupilAngle</code>, <code>ObscurationRatio</code></strong> in <code>[sensor_LO]</code> and <code>[sensor_Focus]</code> — the NGS and focus-star PSFs can now use their own pupil instead of the telescope one.</li>
+<li><strong><code>WindowRadiusWCoG = 'optimize'</code></strong> (<code>[sensor_LO]</code>, <code>[sensor_Focus]</code>) — TipTop now tests every integer radius and keeps the one that minimises the noise-equivalent variance (variance / optical gain²), i.e. the LO residual. It is optimal together with <code>LoopGain_LO = 'optimize'</code>; with a fixed loop gain a numeric radius can be preferred.</li>
+</ul>
+<p>See the <a href="https://astro-tiptop-services.github.io/astro-tiptop-services/docs/orion/parameterfiles"><strong>Parameter files</strong></a> page for all details.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="-parametric-atmospheric-profiles">🌌 Parametric atmospheric profiles<a href="https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1#-parametric-atmospheric-profiles" class="hash-link" aria-label="Direct link to 🌌 Parametric atmospheric profiles" title="Direct link to 🌌 Parametric atmospheric profiles">​</a></h3>
+<p>The new module <code>tiptop.atmoProfile</code> generates Cn² profiles for a given isoplanatic angle θ₀ and/or ground-layer fraction, consistent with the Stereo-SCIDAR Paranal statistics (2016–2021). It also provides helpers such as <code>logGrid</code>, <code>layerWind</code>, <code>theta0FromProfile</code>, <code>seeingToR0</code> and <code>r0ToSeeing</code>. See the new <a href="https://astro-tiptop-services.github.io/astro-tiptop-services/docs/orion/atmo_profiles"><strong>Atmospheric profiles</strong></a> page.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="-exact-multi-wavelength-psds">🌈 Exact multi-wavelength PSDs<a href="https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1#-exact-multi-wavelength-psds" class="hash-link" aria-label="Direct link to 🌈 Exact multi-wavelength PSDs" title="Direct link to 🌈 Exact multi-wavelength PSDs">​</a></h3>
+<p><code>overallSimulation</code> has a new argument, <code>exactMultiWavelengthPSD</code> (default <code>False</code>). With several science wavelengths, it computes one exact PSD grid per wavelength, so that each PSF should be identical to a single-wavelength run. Memory and computing time grow roughly with the number of wavelengths. See the <a href="https://astro-tiptop-services.github.io/astro-tiptop-services/docs/orion/api_reference#overallSimulation"><strong>API Reference</strong></a>.</p>
+<div class="language-python codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-python codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">overallSimulation</span><span class="token punctuation" style="color:#393A34">(</span><span class="token plain">path</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">'MUSE_LTAO'</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> outputDir</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> outputFile</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"> exactMultiWavelengthPSD</span><span class="token operator" style="color:#393A34">=</span><span class="token boolean" style="color:#36acaa">True</span><span class="token punctuation" style="color:#393A34">)</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="Copy code to clipboard" title="Copy" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="️-new-physics-in-p3">🛰️ New physics in P3<a href="https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1#%EF%B8%8F-new-physics-in-p3" class="hash-link" aria-label="Direct link to 🛰️ New physics in P3" title="Direct link to 🛰️ New physics in P3">​</a></h3>
+<ul>
+<li><strong>LGS below turbulent layers</strong>, e.g. Rayleigh laser guide stars, are now supported.</li>
+<li><strong>Reduced sensing volume</strong>: the footprint coverage geometry now accounts for the central hole and the gaps between LGS.</li>
+</ul>
+<p>See <a href="https://astro-tiptop-services.github.io/astro-tiptop-services/docs/general/error_breakdown"><strong>Error terms coverage</strong></a>.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="-faster-simulations">⚡ Faster simulations<a href="https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1#-faster-simulations" class="hash-link" aria-label="Direct link to ⚡ Faster simulations" title="Direct link to ⚡ Faster simulations">​</a></h2>
+<ul>
+<li>Fused GPU kernels for the aliasing and controller terms and batched tomography in P3.</li>
+<li>Fused LO transfer functions on GPU and faster LO setup in MASTSEL.</li>
+<li>Faster metrics, fewer CPU/GPU transfers and a single LO × jitter convolution in TipTop.</li>
+<li>Faster imports of all three packages.</li>
+</ul>
+<p>These optimisations do not change the results beyond rounding.</p>
+<h3 class="anchor anchorWithStickyNavbar_LWe7" id="️-mixed-cpugpu-backends">🖥️ Mixed CPU/GPU backends<a href="https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1#%EF%B8%8F-mixed-cpugpu-backends" class="hash-link" aria-label="Direct link to 🖥️ Mixed CPU/GPU backends" title="Direct link to 🖥️ Mixed CPU/GPU backends">​</a></h3>
+<p>P3 and MASTSEL can now run on different backends. For example, set the environment variable below to keep MASTSEL on the CPU while P3 uses the GPU:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">export MASTSEL_DISABLE_GPU=TRUE</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="Copy code to clipboard" title="Copy" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>See <a href="https://astro-tiptop-services.github.io/astro-tiptop-services/docs/general/installation#mixed-backends">Choosing CPU or GPU for each package</a>.</p>
+<hr>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="-update-now">🚀 Update now<a href="https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.8.0_p3_1.7.1_mastsel_1.7.1#-update-now" class="hash-link" aria-label="Direct link to 🚀 Update now" title="Direct link to 🚀 Update now">​</a></h2>
+<p>TipTop requires <strong>Python 3.11 or higher</strong>.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">pip install --upgrade astro-tiptop</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="Copy code to clipboard" title="Copy" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div>
+<p>Check it out on PyPI 👉</p>
+<ul>
+<li><a href="https://pypi.org/project/astro-tiptop/" target="_blank" rel="noopener noreferrer"><strong>astro-tiptop</strong></a></li>
+<li><a href="https://pypi.org/project/astro-p3/" target="_blank" rel="noopener noreferrer"><strong>astro-p3</strong></a></li>
+<li><a href="https://pypi.org/project/mastsel/" target="_blank" rel="noopener noreferrer"><strong>mastsel</strong></a></li>
+</ul>]]></content:encoded>
+            <category>TipTop</category>
+            <category>New release</category>
+            <category>P3</category>
+            <category>MASTSEL</category>
+        </item>
         <item>
             <title><![CDATA[📢 TipTop v1.5.1, P3 v1.6.2 and MASTSEL v1.5.2 released!]]></title>
             <link>https://astro-tiptop-services.github.io/astro-tiptop-services/blog/new_release_tiptop_1.5.1_p3_1.6.2_mastsel_1.5.2</link>
@@ -65,10 +125,10 @@
 <li><a href="https://pypi.org/project/astro-p3/" target="_blank" rel="noopener noreferrer"><strong>astro-p3</strong></a></li>
 <li><a href="https://pypi.org/project/mastsel/" target="_blank" rel="noopener noreferrer"><strong>mastsel</strong></a></li>
 </ul>]]></content:encoded>
-            <category>tiptop</category>
-            <category>ReleaseUpdate</category>
-            <category>p3</category>
-            <category>mastsel</category>
+            <category>TipTop</category>
+            <category>New release</category>
+            <category>P3</category>
+            <category>MASTSEL</category>
         </item>
         <item>
             <title><![CDATA[📢 TipTop v1.5.0, P3 v1.6.0 and MASTSEL v1.5.0 released!]]></title>
@@ -116,10 +176,10 @@
 <li><a href="https://pypi.org/project/astro-p3/" target="_blank" rel="noopener noreferrer"><strong>astro-p3</strong></a></li>
 <li><a href="https://pypi.org/project/mastsel/" target="_blank" rel="noopener noreferrer"><strong>mastsel</strong></a></li>
 </ul>]]></content:encoded>
-            <category>tiptop</category>
-            <category>ReleaseUpdate</category>
-            <category>p3</category>
-            <category>mastsel</category>
+            <category>TipTop</category>
+            <category>New release</category>
+            <category>P3</category>
+            <category>MASTSEL</category>
         </item>
         <item>
             <title><![CDATA[📢TipTop v1.4.0,  P3 v1.5.1 and MASTSEL 1.4.3 released!]]></title>
@@ -154,10 +214,10 @@
 <p>Update now and enjoy the latest improvements! <br></p>
 <p>Check it out on PyPI 👉 <a href="https://pypi.org/project/astro-tiptop/" target="_blank" rel="noopener noreferrer"><strong>astro-tiptop</strong></a>, <a href="https://pypi.org/project/astro-p3/1.5.1/" target="_blank" rel="noopener noreferrer"><strong>astro-p3</strong></a>, <a href="https://pypi.org/project/mastsel/" target="_blank" rel="noopener noreferrer"><strong>mastsel</strong></a></p>]]></content:encoded>
             <category>Publications</category>
-            <category>tiptop</category>
-            <category>ReleaseUpdate</category>
-            <category>p3</category>
-            <category>mastsel</category>
+            <category>TipTop</category>
+            <category>New release</category>
+            <category>P3</category>
+            <category>MASTSEL</category>
         </item>
         <item>
             <title><![CDATA[📢TipTop v1.3.33 and P3 v1.4.13 released!]]></title>
@@ -180,9 +240,9 @@
 <p>Update now and enjoy the latest enhancements 🚀</p>
 <p>Check it out on PyPI 👉 <a href="https://pypi.org/project/astro-tiptop/" target="_blank" rel="noopener noreferrer"><strong>astro-tiptop</strong></a>, <a href="https://pypi.org/project/astro-p3/1.4.13/" target="_blank" rel="noopener noreferrer"><strong>astro-p3</strong></a></p>]]></content:encoded>
             <category>Publications</category>
-            <category>tiptop</category>
-            <category>ReleaseUpdate</category>
-            <category>p3</category>
+            <category>TipTop</category>
+            <category>New release</category>
+            <category>P3</category>
         </item>
         <item>
             <title><![CDATA[TipTop Meeting at ESO – Moving Forward Together ✨]]></title>
@@ -208,10 +268,10 @@
 <p>Update now and enjoy the latest enhancements 🚀</p>
 <p>Check it out on PyPI 👉 <a href="https://pypi.org/project/astro-tiptop/" target="_blank" rel="noopener noreferrer"><strong>astro-tiptop</strong></a>, <a href="https://pypi.org/project/astro-p3/1.4.8/" target="_blank" rel="noopener noreferrer"><strong>astro-p3</strong></a></p>]]></content:encoded>
             <category>Publications</category>
-            <category>tiptop</category>
-            <category>mastel</category>
-            <category>ReleaseUpdate</category>
-            <category>p3</category>
+            <category>TipTop</category>
+            <category>MASTSEL</category>
+            <category>New release</category>
+            <category>P3</category>
         </item>
         <item>
             <title><![CDATA[📢TipTop v1.3.30, P3 v1.4.6 and MASTEL v1.3.11 released!]]></title>
@@ -223,10 +283,10 @@
 <p>Update now and enjoy the latest enhancements 🚀</p>
 <p>Check it out on PyPI 👉 <a href="https://pypi.org/project/astro-tiptop/" target="_blank" rel="noopener noreferrer"><strong>astro-tiptop</strong></a>, <a href="https://pypi.org/project/astro-p3/1.4.6/" target="_blank" rel="noopener noreferrer"><strong>astro-p3</strong></a></p>]]></content:encoded>
             <category>Publications</category>
-            <category>tiptop</category>
-            <category>mastel</category>
-            <category>ReleaseUpdate</category>
-            <category>p3</category>
+            <category>TipTop</category>
+            <category>MASTSEL</category>
+            <category>New release</category>
+            <category>P3</category>
         </item>
         <item>
             <title><![CDATA[📢TipTop v1.3.29, P3 v1.4.5 and MASTEL v1.3.10 released!]]></title>
@@ -238,10 +298,10 @@
 <p>Update now and enjoy the latest enhancements 🚀</p>
 <p>Check it out on PyPI 👉 <a href="https://pypi.org/project/astro-tiptop/" target="_blank" rel="noopener noreferrer"><strong>astro-tiptop</strong></a>, <a href="https://pypi.org/project/astro-p3/1.4.5/" target="_blank" rel="noopener noreferrer"><strong>astro-p3</strong></a></p>]]></content:encoded>
             <category>Publications</category>
-            <category>tiptop</category>
-            <category>mastel</category>
-            <category>ReleaseUpdate</category>
-            <category>p3</category>
+            <category>TipTop</category>
+            <category>MASTSEL</category>
+            <category>New release</category>
+            <category>P3</category>
         </item>
         <item>
             <title><![CDATA[📢Tiptop v1.3.28 and P3 v1.4.4 released!]]></title>
@@ -254,8 +314,8 @@
 <p>Check it out on PyPI 👉 <a href="https://pypi.org/project/astro-tiptop/" target="_blank" rel="noopener noreferrer"><strong>astro-tiptop</strong></a>, <a href="https://pypi.org/project/astro-p3/1.4.4/" target="_blank" rel="noopener noreferrer"><strong>astro-p3</strong></a></p>]]></content:encoded>
             <category>Publications</category>
             <category>TipTop</category>
-            <category>ReleaseUpdate</category>
-            <category>p3</category>
+            <category>New release</category>
+            <category>P3</category>
         </item>
         <item>
             <title><![CDATA[📢Tiptop v1.3.27 and P3 v1.4.3 released!]]></title>
@@ -268,8 +328,8 @@
 <p>Check it out on PyPI 👉 <a href="https://pypi.org/project/astro-tiptop/" target="_blank" rel="noopener noreferrer"><strong>astro-tiptop</strong></a>, <a href="https://pypi.org/project/astro-p3/1.4.3/" target="_blank" rel="noopener noreferrer"><strong>astro-p3</strong></a></p>]]></content:encoded>
             <category>Publications</category>
             <category>TipTop</category>
-            <category>ReleaseUpdate</category>
-            <category>p3</category>
+            <category>New release</category>
+            <category>P3</category>
         </item>
         <item>
             <title><![CDATA[📢Tiptop v1.3.26 released!]]></title>
@@ -286,7 +346,7 @@
 <!-- -->Check it out on PyPI 👉 <a href="https://pypi.org/project/astro-tiptop/" target="_blank" rel="noopener noreferrer"><strong>astro-tiptop</strong></a></p>]]></content:encoded>
             <category>Publications</category>
             <category>TipTop</category>
-            <category>ReleaseUpdate</category>
+            <category>New release</category>
         </item>
         <item>
             <title><![CDATA[Exciting News!]]></title>

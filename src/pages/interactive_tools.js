@@ -11,6 +11,13 @@ const SERVICES = [
     cta: 'Open documentation',
   },
   {
+    icon: '🎯',
+    title: 'Field Geometry Viewer',
+    text: 'Plot the science directions, guide stars, optimisation directions and technical field of a parameter file on the sky, and check its consistency before running TipTop.',
+    to: '/field_geometry',
+    cta: 'Open the viewer',
+  },
+  {
     icon: '🔭',
     title: 'HARMONI MCAO Launcher',
     text: 'Launch predefined HARMONI MCAO simulations using validated instrument configurations through a simple graphical interface.',

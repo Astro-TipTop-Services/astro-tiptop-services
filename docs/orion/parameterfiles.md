@@ -43,6 +43,8 @@ Detailed descriptions of each section are provided below.
 ![ZA_schemes](/img/ZA_schemes.png) 
 </p>
 
+💡 To see the directions of your own parameter file plotted with this convention, use the [**Field Geometry Viewer**](/field_geometry).
+
 ## Parameter Sections in Detail
 
 ### `[telescope]` {#telescope}

@@ -251,6 +251,10 @@ const config = {
                 className: 'menu-section-header',
               },
               {
+                label: 'Field Geometry Viewer',
+                to: '/field_geometry',
+              },
+              {
                 label: 'HARMONI MCAO Launcher',
                 to: 'HRM_MCAO_Launcher', 
                 className: 'menu-section-header',

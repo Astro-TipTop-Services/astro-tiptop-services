@@ -24,7 +24,7 @@ export default function UsersPage() {
                 <li style={{ marginBottom: '0.3rem' }}>
                     <Link to="/resources/AO_school">🔭 AO school</Link></li>
                 <li style={{ marginBottom: '0.3rem' }}>
-                    <Link to="/resources/internship_opportunities">💼 Intership Opportunities</Link></li>
+                    <Link to="/resources/internship_opportunities">💼 Internship Opportunities</Link></li>
                 <li style={{ marginBottom: '1rem' }}>
                     <Link to="/resources/contact">📬 Contact Support</Link></li>
               </ul>

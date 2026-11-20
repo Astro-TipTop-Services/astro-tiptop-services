@@ -60,15 +60,7 @@ export default function ContributorsPage() {
           href="https://docs.google.com/spreadsheets/d/1nhEIEjj8u7164QmGV_cjJF4AwqoVwl6xdPJJ_6PKRYc/edit?usp=sharing"
           target="_blank"
           rel="noopener noreferrer"
-          style={{
-            display: 'inline-block',
-            padding: '1rem 2rem',
-            backgroundColor: '#0078e7',
-            color: 'white',
-            borderRadius: '8px',
-            textDecoration: 'none',
-            marginTop: '1rem',
-          }}
+          className="tt-btn"
         >
           Open Sheet
         </a>

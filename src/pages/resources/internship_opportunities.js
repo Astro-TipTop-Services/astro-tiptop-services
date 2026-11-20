@@ -29,7 +29,7 @@ export default function ReferencesPage() {
                   <Link to="/resources/mavis_2026">✨ MAVIS 2026 - Hands-On</Link>
                 </li>
                 <li style={{ marginBottom: '0.3rem' }}>
-                    <Link to="/resources/internship_opportunities">💼 Intership Opportunities</Link></li>
+                    <Link to="/resources/internship_opportunities">💼 Internship Opportunities</Link></li>
                 <li style={{ marginBottom: '1rem' }}>
                     <Link to="/resources/contact">📬 Contact Support</Link></li>
               </ul>
@@ -38,7 +38,7 @@ export default function ReferencesPage() {
 
           {/* Main Content */}
           <div className="col col--7">
-            <h1 style={{ textAlign: 'center' }}> 💼 Intership Opportunities </h1>
+            <h1 style={{ textAlign: 'center' }}> 💼 Internship Opportunities </h1>
 
             {/* Intro */}
             <p style={{ textAlign: 'left', maxWidth: '700px', margin: '0 auto 1.2rem' }}>

@@ -140,7 +140,7 @@ export default function AboutPage() {
                   <Link to="/resources/mavis_2026">✨ MAVIS 2026 - Hands-On</Link>
                 </li>
                 <li style={{ marginBottom: '0.3rem' }}>
-                    <Link to="/resources/internship_opportunities">💼 Intership Opportunities</Link></li>
+                    <Link to="/resources/internship_opportunities">💼 Internship Opportunities</Link></li>
                 <li style={{ marginBottom: '1rem' }}>
                   <Link to="/resources/contact">📬 Contact Support </Link>
                 </li>

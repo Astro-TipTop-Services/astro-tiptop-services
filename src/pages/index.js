@@ -16,25 +16,21 @@ const AO_MODES = [
     id: 'scao',
     name: 'SCAO',
     full: 'Single-Conjugate AO',
-    text: 'One guide star (NGS or LGS) and one deformable mirror: best correction close to the guide star.',
   },
   {
     id: 'ltao',
     name: 'LTAO',
     full: 'Laser-Tomographic AO',
-    text: 'Several laser guide stars and tomography to correct one direction, reducing the cone effect of a single LGS.',
   },
   {
     id: 'mcao',
     name: 'MCAO',
     full: 'Multi-Conjugate AO',
-    text: 'Several guide stars and several deformable mirrors conjugated at different altitudes: uniform correction over a wide field.',
   },
   {
     id: 'glao',
     name: 'GLAO',
     full: 'Ground-Layer AO',
-    text: 'Correction of the turbulence close to the ground: a moderate but uniform improvement over a very wide field.',
   },
 ];
 
@@ -156,7 +152,6 @@ function Coverage() {
             <div key={m.id} className={clsx(styles.modeCard, styles[`mode_${m.id}`])}>
               <div className={styles.modeName}>{m.name}</div>
               <div className={styles.modeFull}>{m.full}</div>
-              <p className={styles.modeText}>{m.text}</p>
             </div>
           ))}
         </div>
@@ -206,6 +201,7 @@ export default function Home() {
   const data = usePluginData('latest-posts') || {};
   return (
     <Layout
+      wrapperClassName={styles.homeWrapper}
       title="Fast analytical AO PSF prediction"
       description="Astro-TipTop Services: documentation, tutorials and interactive tools for TipTop, the fast analytical adaptive-optics PSF simulator.">
       <HomepageHeader release={data.release} />

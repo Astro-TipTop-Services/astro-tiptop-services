@@ -24,7 +24,7 @@ export default function UsersPage() {
                 <li style={{ marginBottom: '0.3rem' }}>
                     <Link to="/resources/AO_school">🔭 AO school</Link></li>
                 <li style={{ marginBottom: '0.3rem' }}>
-                    <Link to="/resources/internship_opportunities">💼 Intership Opportunities</Link></li>
+                    <Link to="/resources/internship_opportunities">💼 Internship Opportunities</Link></li>
                 <li style={{ marginBottom: '1rem' }}>
                   <Link to="/resources/contact">📬 Contact Support</Link></li>
               </ul>
@@ -42,14 +42,7 @@ export default function UsersPage() {
                 href="https://docs.google.com/forms/d/e/1FAIpQLSeRn5udKjKIuE5S-k25HLJ5H_Eupp6dgpPiDABOi9O5Jk1f3w/viewform?usp=header"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{
-                  padding: '0.8rem 1.5rem',
-                  backgroundColor: '#0078e7',
-                  color: 'white',
-                  borderRadius: '6px',
-                  textDecoration: 'none',
-                  fontSize: '1.1rem',
-                }}
+                className="tt-btn"
               >
                 Fill the Form
               </a>

@@ -2,6 +2,11 @@
  * Home page styles (CSS module, scoped to this page).
  */
 
+/* The home page starts right under the navbar (no top margin) */
+.homeWrapper {
+  margin-top: 0 !important;
+}
+
 /* ---------- Hero ---------- */
 .heroBanner {
   background-image: url('/img/eso1208a.jpg');
@@ -174,7 +179,6 @@
   color: var(--ifm-heading-color);
   margin-bottom: 1rem;
   text-align: center;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .introText {
@@ -183,7 +187,6 @@
   margin-bottom: 1.7rem;
   margin-top: 1.7rem;
   text-align: center;
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 .introLogo {
@@ -201,7 +204,7 @@
 }
 
 .modeCard {
-  padding: 1.2rem 1.2rem 0.6rem;
+  padding: 1.1rem 1.2rem;
   border-radius: 12px;
   background: var(--tt-tile);
   border: 1px solid var(--tt-tile-border);
@@ -221,12 +224,18 @@
 
 .modeFull {
   font-weight: 600;
-  margin-bottom: 0.4rem;
 }
 
 .modeText {
   font-size: 0.92rem;
   color: var(--tt-text-muted);
+}
+
+.modesSource {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--tt-text-soft);
 }
 
 /* ---------- Instruments ---------- */

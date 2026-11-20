@@ -98,26 +98,10 @@ To run a simulation with **TipTop**, you will need:
     </details> 
 
    A user-friendly interface is available to help you generate custom `.ini` files by selecting an instrument from the available options (see: [**Available AO Instruments**](/docs/orion/aoinstruments)) and specifying parameter values. Access it by clicking the button below:
-    <div
-        style={{ display: 'flex', justifyContent: 'center', alignItems:'center' }}
-        >
-        <Link to="/docs/orion/interactivetools" style={{
-            display: 'inline-block',
-            marginTop: '0.5rem',
-            padding: '1.0rem 2.0rem',
-            height: '3.5rem',
-            verticalAlign: 'middle',
-            backgroundColor: '#3578e5',
-            color: '#fff',
-            borderRadius: '0.5rem',
-            textDecoration: 'none',
-            fontWeight: 'bold',
-            fontSize: '1.3rem',
-            textAlign: 'center',
-            lineHeight: 'normal',
-        }}>
-        Open .ini Parameter File Generator
-    </Link>
+    <div className="tt-btn-row">
+        <Link to="/docs/orion/interactivetools" className="tt-btn tt-btn--lg">
+        Open the .ini Parameter File Generator →
+        </Link>
     </div>
 
 

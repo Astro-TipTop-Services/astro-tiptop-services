@@ -120,7 +120,7 @@ A complete worked example is also available here:
 
 ---
 
-## 📈 NGS-only HO selection: `hoAsterismSelection`
+## 📈 NGS-only HO selection: `hoAsterismSelection` {#hoAsterismSelection}
 
 `hoAsterismSelection` is the NGS-only counterpart of `asterismSelection`.
 

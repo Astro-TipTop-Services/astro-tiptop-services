@@ -1,70 +1,52 @@
 import React, { useState } from 'react';
+import clsx from 'clsx';
 import IniGenerator from '@site/src/components/IniGenerator';
 import IniGenerator_MCAO from '@site/src/components/IniGenerator_MCAO';
+import styles from './InteractiveToolsSelector.module.css';
+
+const CHOICES = [
+  {
+    id: 'scao',
+    mode: 'SCAO',
+    title: 'SCAO Parameter File Generator',
+    hint: 'Single-Conjugate AO',
+  },
+  {
+    id: 'mcao',
+    mode: 'MCAO',
+    title: 'MCAO Parameter File Generator',
+    hint: 'Multi-Conjugate AO',
+  },
+];
 
 export default function InteractiveToolsSelector() {
   const [activeComponent, setActiveComponent] = useState(null);
 
-  const buttonStyle = {
-    padding: '0.7rem 1.2rem',
-    minHeight: '4rem',
-    minWidth: '18rem',
-    maxWidth: '24rem',
-    flex: '1 1 20rem',
-    borderRadius: '0.5rem',
-    fontWeight: 'bold',
-    fontSize: 'clamp(1rem, 2vw, 1.3rem)',
-    border: 'none',
-    cursor: 'pointer',
-    color: '#fff',
-    whiteSpace: 'normal',
-    textAlign: 'center',
-    lineHeight: '1.25',
-  };
-
   return (
     <>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'stretch',
-          gap: '1.5rem',
-          marginBottom: '3rem',
-          flexWrap: 'wrap',
-        }}
-      >
-        <button
-          style={{
-            ...buttonStyle,
-            backgroundColor: '#4987d6',
-          }}
-          onClick={() => setActiveComponent('scao')}
-        >
-          SCAO Parameter File Generator
-        </button>
-
-        <button
-          style={{
-            ...buttonStyle,
-            backgroundColor: '#8a6ec5',
-          }}
-          onClick={() => setActiveComponent('mcao')}
-        >
-          MCAO Parameter File Generator
-        </button>
+      <div className={styles.choices} role="group" aria-label="Choose the AO mode">
+        {CHOICES.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            className={clsx(styles.choice, styles[c.id], activeComponent === c.id && styles.active)}
+            aria-pressed={activeComponent === c.id}
+            onClick={() => setActiveComponent(c.id)}
+          >
+            <span className={styles.mode}>{c.mode}</span>
+            <span className={styles.text}>
+              <span className={styles.title}>{c.title}</span>
+              <span className={styles.hint}>{c.hint}</span>
+            </span>
+            <span className={styles.check} aria-hidden="true">
+              {activeComponent === c.id ? '✓' : '→'}
+            </span>
+          </button>
+        ))}
       </div>
 
       {activeComponent && (
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            minHeight: '300px',
-            width: '100%',
-          }}
-        >
+        <div className={styles.panel}>
           {activeComponent === 'scao' && <IniGenerator />}
           {activeComponent === 'mcao' && <IniGenerator_MCAO />}
         </div>

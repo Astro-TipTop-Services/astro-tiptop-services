@@ -69,7 +69,11 @@ const config = {
           onUntruncatedBlogPosts: 'warn',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          // Inter font served with the site (no request to an external font service)
+          customCss: [
+            require.resolve('@fontsource-variable/inter'),
+            './src/css/custom.css',
+          ],
         },
       }),
     ],
@@ -306,11 +310,11 @@ const config = {
             ]
           },
 
-          {to: '/terms', label: 'Terms & Conditions', position: 'left'},
           {
             href: 'https://github.com/astro-tiptop/TIPTOP',
-            label: 'GitHub',
             position: 'right',
+            className: 'header-github-link',
+            'aria-label': 'TipTop on GitHub',
           },
         ],
       },

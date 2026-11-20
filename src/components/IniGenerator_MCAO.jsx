@@ -1308,8 +1308,8 @@ export default function IniGenerator() {
           </div>
         )}
 
-      <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
-        <button onClick={generateIni}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 16 }}>
+        <button type="button" className="tt-btn" onClick={generateIni}>
           Generate INI
         </button>
 
@@ -1317,14 +1317,7 @@ export default function IniGenerator() {
         <a
           href={downloadUrl}
           download={filename}
-          style={{
-          padding: '6px 12px',
-          background: '#007bff',
-          color: '#fff',
-          textDecoration: 'none',
-          borderRadius: 4,
-          display: 'inline-block',
-          }}
+          className="tt-btn tt-btn--outline"
         >
           Download .ini file
         </a>
@@ -1370,7 +1363,7 @@ export default function IniGenerator() {
         <code> [telescope]</code> section, which...{" "}
           <span 
             onClick={() => setExpanded(true)} 
-            style={{ color: "blue", cursor: "pointer", userSelect: "none" }}
+            style={{ color: "var(--ifm-color-primary)", cursor: "pointer", userSelect: "none" }}
             aria-label="Show more"
           >
             ▶ Show more
@@ -1392,7 +1385,7 @@ export default function IniGenerator() {
           
           <span 
             onClick={() => setExpanded(false)} 
-            style={{ color: "blue", cursor: "pointer", userSelect: "none" }}
+            style={{ color: "var(--ifm-color-primary)", cursor: "pointer", userSelect: "none" }}
             aria-label="Show less"
           >
             ▲ Show less

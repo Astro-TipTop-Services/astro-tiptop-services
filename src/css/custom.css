@@ -15,6 +15,9 @@
 /* Site colours used by pages and components (light theme) */
 :root {
   --tt-page-bg: #ebeff3;
+  --tt-section-alt: #dfe6ee;
+  --tt-tile: #dfe6ee;
+  --tt-tile-border: #c5d0dd;
   --tt-panel: #f0f0f0;
   --tt-card: #f9f9f9;
   --tt-box-blue: #eef9fd;
@@ -44,6 +47,9 @@ html[data-theme='dark'] {
   --ifm-navbar-background-color: #0f3661;
 
   --tt-page-bg: #121a24;
+  --tt-section-alt: #0d141c;
+  --tt-tile: #1b2633;
+  --tt-tile-border: #2c3a4c;
   --tt-panel: #1b2633;
   --tt-card: #1b2633;
   --tt-box-blue: #13303d;

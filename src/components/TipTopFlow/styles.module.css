@@ -1,0 +1,226 @@
+.wrapper {
+  --tt-flow-accent: #2b6cb0;
+  --tt-flow-accent-soft: rgba(43, 108, 176, 0.12);
+  --tt-flow-line: #8a99ad;
+  --tt-flow-box: var(--tt-tile, #dfe6ee);
+  margin: 0 auto;
+  max-width: 1000px;
+}
+
+html[data-theme='dark'] .wrapper {
+  --tt-flow-accent: #7fb3ec;
+  --tt-flow-accent-soft: rgba(127, 179, 236, 0.16);
+  --tt-flow-line: #6b7a8f;
+}
+
+.modeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.modeLabel {
+  font-weight: 600;
+  color: var(--ifm-font-color-base);
+}
+
+.modeBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--tt-flow-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.modeBtnActive {
+  border-color: var(--tt-flow-accent);
+  background: var(--tt-flow-accent-soft);
+  color: var(--tt-flow-accent);
+}
+
+.modeHint {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--tt-text-soft);
+}
+
+.scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* On small screens the diagram keeps a readable size and scrolls sideways */
+@media (max-width: 768px) {
+  .svg {
+    min-width: 720px;
+  }
+}
+
+.edges path {
+  fill: none;
+  stroke: var(--tt-flow-line);
+  stroke-width: 2;
+  transition: opacity 0.2s;
+}
+
+.edgeThin {
+  stroke-dasharray: 5 4;
+  stroke-width: 1.5 !important;
+}
+
+.edgeOff {
+  opacity: 0.2;
+}
+
+.arrowHead {
+  fill: var(--tt-flow-line);
+}
+
+.edgeLabel {
+  font-size: 13px;
+  fill: var(--tt-text-soft);
+}
+
+.labelOff {
+  opacity: 0.3;
+}
+
+.block {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s;
+}
+
+.blockRect {
+  fill: var(--tt-flow-box);
+  stroke: var(--tt-flow-line);
+  stroke-width: 1.5;
+  transition: fill 0.15s, stroke 0.15s;
+}
+
+.block:hover .blockRect,
+.block:focus-visible .blockRect,
+.blockSelected .blockRect {
+  stroke: var(--tt-flow-accent);
+  stroke-width: 2.5;
+}
+
+.blockSelected .blockRect {
+  fill: var(--tt-flow-accent-soft);
+}
+
+.block:focus-visible .blockRect {
+  stroke-dasharray: 4 3;
+}
+
+.blockDimmed {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.blockTitle {
+  font-size: 19px;
+  font-weight: 700;
+  fill: var(--ifm-heading-color);
+}
+
+.blockSub {
+  font-size: 13.5px;
+  fill: var(--tt-text-soft);
+}
+
+.sectionRow {
+  fill: transparent;
+  transition: fill 0.15s;
+}
+
+.sectionRowActive {
+  fill: var(--tt-flow-accent-soft);
+}
+
+.sectionText {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 12.5px;
+  fill: var(--ifm-font-color-base);
+}
+
+.panel {
+  margin-top: 0.8rem;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--tt-flow-accent);
+  border-radius: 8px;
+  background: var(--tt-flow-box);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  min-height: 12rem;
+}
+
+.panelHead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.panelTag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--tt-flow-accent-soft);
+  color: var(--tt-flow-accent);
+}
+
+.panelRole {
+  margin: 0.5rem 0;
+}
+
+.panelList {
+  margin-bottom: 0.5rem;
+}
+
+.panelReads {
+  font-size: 0.85rem;
+  color: var(--tt-text-soft);
+  margin-bottom: 0.5rem;
+}
+
+.panelReads code {
+  margin: 0 0.2rem 0.2rem 0;
+  font-size: 0.78rem;
+}
+
+.panelLink {
+  font-weight: 600;
+}
+
+.help {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--tt-text-soft);
+  margin-top: 0.4rem;
+}
+
+.compact .panel {
+  min-height: 0;
+}

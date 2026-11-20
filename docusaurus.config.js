@@ -52,9 +52,6 @@ const config = {
           sidebarPath: './sidebars.js',
           remarkPlugins: [require('remark-math')],
           rehypePlugins: [require('rehype-katex')],
-          // "Edit this page" links to the site repository
-          editUrl:
-            'https://github.com/Astro-TipTop-Services/astro-tiptop-services/tree/main/',
         },
         blog: {
           showReadingTime: true,
@@ -86,6 +83,8 @@ const config = {
     crossorigin: 'anonymous',
     },
   ],
+
+  plugins: ['./plugins/latest-posts'],
 
   themes: [
     [

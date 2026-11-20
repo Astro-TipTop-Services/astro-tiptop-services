@@ -4,6 +4,8 @@ title: How does TipTop work?
 sidebar_label: How does TipTop work?
 ---
 
+import TipTopFlow from '@site/src/components/TipTopFlow';
+
 ## The analytical approach
 
 <p align="justify">
@@ -32,6 +34,10 @@ The **final PSF** is obtained by convolving the HO PSF with the LO jitter kernel
 <p align="center">
 ![](/img/howdoesTipTopwork.png)
 </p>
+
+The interactive diagram below shows how a simulation flows from the parameter file to the final PSF. Hover or click a block to see what it does, and switch between LGS + NGS and NGS-only systems.
+
+<TipTopFlow compact />
 
 <p align="justify">
 

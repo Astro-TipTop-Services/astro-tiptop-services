@@ -12,7 +12,7 @@ export default function FieldGeometry() {
         <h1>Field Geometry Viewer</h1>
         <p>
           Check the geometry of a <strong>TipTop</strong> parameter file at a glance: science directions,
-          high-order and low-order guide stars, focus stars, optimisation directions and technical field of view,
+          high-order and low-order guide stars, optimisation directions and technical field of view,
           plotted on the sky with the <code>Zenith</code> / <code>Azimuth</code> convention used by TipTop.
           Pick an official instrument configuration, or open your own <code>.ini</code> file to check it before
           running a simulation.

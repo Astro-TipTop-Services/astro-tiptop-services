@@ -253,7 +253,14 @@ const config = {
               {
                 label: 'Field Geometry Viewer',
                 to: '/field_geometry',
+                className: 'menu-section-header',
               },
+              // Hidden for now: re-enable with src/pages/_footprint_explorer.js -> footprint_explorer.js
+              // {
+              //   label: 'Guide-Star Footprint Explorer',
+              //   to: '/footprint_explorer',
+              //   className: 'menu-section-header',
+              // },
               {
                 label: 'HARMONI MCAO Launcher',
                 to: 'HRM_MCAO_Launcher', 

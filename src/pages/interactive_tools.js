@@ -17,6 +17,14 @@ const SERVICES = [
     to: '/field_geometry',
     cta: 'Open the viewer',
   },
+  // Hidden for now (Guide-Star Footprint Explorer):
+  // {
+  //   icon: '🔦',
+  //   title: 'Guide-Star Footprint Explorer',
+  //   text: 'See, layer by layer, which part of the turbulence crossed by a science direction is measured by the guide stars: cone effect, tomography and MCAO sensing volume.',
+  //   to: '/footprint_explorer',
+  //   cta: 'Open the explorer',
+  // },
   {
     icon: '🔭',
     title: 'HARMONI MCAO Launcher',

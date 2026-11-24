@@ -32,7 +32,6 @@ const PRESETS = [
 const LAYERS = [
   {id: 'opt', label: 'Optimisation directions', section: '[DM] Optimization…'},
   {id: 'ho', label: 'HO guide stars', section: '[sources_HO]'},
-  {id: 'focus', label: 'Focus guide stars', section: '[sources_Focus]'},
   {id: 'lo', label: 'LO guide stars (NGS)', section: '[sources_LO]'},
   {id: 'sci', label: 'Science directions', section: '[sources_science]'},
 ];
@@ -87,7 +86,6 @@ function analyse(cfg) {
 
   const photons = cfg.sensor_LO ? numList(cfg.sensor_LO.NumberPhotons) : null;
   const nLo = addSection('sources_LO', 'lo', (i) => ({photons: photons ? photons[i] : undefined}));
-  const nFocus = addSection('sources_Focus', 'focus');
 
   if (cfg.sensor_LO && !cfg.sources_LO) {
     checks.push({level: 'error', text: '[sensor_LO] is present but [sources_LO] is missing: TipTop requires both for the LO loop.'});
@@ -113,15 +111,15 @@ function analyse(cfg) {
   }
 
   if (fov !== null) {
-    const out = pts.filter((p) => (p.layer === 'lo' || p.layer === 'focus') && p.zen > fov / 2 + 1e-9);
+    const out = pts.filter((p) => p.layer === 'lo' && p.zen > fov / 2 + 1e-9);
     if (out.length) {
-      checks.push({level: 'info', text: `${out.length} LO/Focus star(s) lie outside the technical field of view (TechnicalFoV = ${fmt(fov)}″, radius ${fmt(fov / 2)}″).`});
+      checks.push({level: 'info', text: `${out.length} LO star(s) lie outside the technical field of view (TechnicalFoV = ${fmt(fov)}″, radius ${fmt(fov / 2)}″).`});
     }
   }
 
   return {
     pts, checks, fov,
-    counts: {sci: nSci, ho: nHo, lo: nLo, focus: nFocus, opt: pts.filter((p) => p.layer === 'opt').length},
+    counts: {sci: nSci, ho: nHo, lo: nLo, opt: pts.filter((p) => p.layer === 'opt').length},
     isLgs, height,
   };
 }
@@ -145,7 +143,6 @@ function Marker({p, x, y, active}) {
     const s = 9;
     return <polygon points={`${x},${y - s} ${x + s * 0.95},${y + s * 0.7} ${x - s * 0.95},${y + s * 0.7}`} className={cls} />;
   }
-  if (p.layer === 'focus') return <rect x={x - 6} y={y - 6} width="12" height="12" className={cls} />;
   // optimisation direction: cross, size grows with the weight
   const s = 4 + Math.min(4, (p.wScaled || 0) * 4);
   return (
@@ -162,7 +159,7 @@ export default function FieldGeometryViewer() {
   const [presetText, setPresetText] = useState('');
   const [customText, setCustomText] = useState('');
   const [loadError, setLoadError] = useState(null);
-  const [visible, setVisible] = useState({sci: true, ho: true, lo: true, focus: true, opt: true});
+  const [visible, setVisible] = useState({sci: true, ho: true, lo: true, opt: true});
   const [showFov, setShowFov] = useState(true);
   const [hover, setHover] = useState(null);
   const svgRef = useRef(null);
@@ -205,7 +202,7 @@ export default function FieldGeometryViewer() {
   };
 
   const maxW = result ? Math.max(0, ...result.pts.filter((p) => p.layer === 'opt' && p.weight !== undefined).map((p) => p.weight)) : 0;
-  const drawOrder = ['opt', 'ho', 'focus', 'lo', 'sci'];
+  const drawOrder = ['opt', 'ho', 'lo', 'sci'];
   const ordered = shown
     .map((p) => ({...p, wScaled: maxW > 0 && p.weight !== undefined ? p.weight / maxW : 0}))
     .sort((a, b) => drawOrder.indexOf(a.layer) - drawOrder.indexOf(b.layer));

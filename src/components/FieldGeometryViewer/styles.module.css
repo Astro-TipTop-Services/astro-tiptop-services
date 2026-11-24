@@ -2,7 +2,6 @@
   --fg-sci: #2563eb;
   --fg-ho: #16a34a;
   --fg-lo: #dc2626;
-  --fg-focus: #ea580c;
   --fg-opt: #64748b;
   --fg-grid: #b8c4d2;
   --fg-disk: #f7f9fb;
@@ -18,7 +17,6 @@ html[data-theme='dark'] .viewer {
   --fg-sci: #60a5fa;
   --fg-ho: #4ade80;
   --fg-lo: #f87171;
-  --fg-focus: #fb923c;
   --fg-opt: #94a3b8;
   --fg-grid: #3a4a5e;
   --fg-disk: #141d28;
@@ -228,13 +226,11 @@ html[data-theme='dark'] .viewer {
 .m_ho { fill: var(--fg-ho); stroke: #fff; }
 .hoNgs { fill: none; stroke: var(--fg-ho); stroke-width: 2.5; }
 .m_lo { fill: var(--fg-lo); stroke: #fff; }
-.m_focus { fill: var(--fg-focus); stroke: #fff; }
 .m_opt line { stroke: var(--fg-opt); stroke-width: 2; }
 
 html[data-theme='dark'] .m_sci,
 html[data-theme='dark'] .m_ho,
-html[data-theme='dark'] .m_lo,
-html[data-theme='dark'] .m_focus {
+html[data-theme='dark'] .m_lo {
   stroke: #0b121a;
 }
 

@@ -98,6 +98,8 @@ _**TipTop** does not output a separate “tomography term” in HO breakdown (it
 - **Reduced sensing volume in MCAO**: the cone-effect term now also includes the parts of each science footprint that no LGS footprint covers inside the asterism: the **central hole**, the **gaps between discrete LGSs** and fully separated footprints, in addition to the part protruding beyond the asterism envelope.
 :::
 
+<!-- Hidden for now: 💡 Explore this geometry interactively with the [**Guide-Star Footprint Explorer**](/footprint_explorer). -->
+
 --- 
 
 ### ✔️ Chromatic error

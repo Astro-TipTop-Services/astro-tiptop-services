@@ -2,12 +2,19 @@
 Created on Wed Jul 09 10:50:35 2025
 Display multiple AO PSFs in a grid
 
+Reads the FITS file written by a previous TIPTOP run
+(e.g. overallSimulation("perfTest/", "MORFEO", path_out, "MORFEO")).
+
 @author: astro-tiptop-services
 """
 
 #%% =============================================================================
 # Import necessary libraries
-from tiptop.tiptop import *
+import numpy as np
+from astropy.io import fits
+from p3.aoSystem.aoSystem import aoSystem
+from p3.aoSystem import FourierUtils
+from tiptop.tiptopUtils import hdr2map
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 
@@ -35,7 +42,9 @@ outputFile = f"{path_out}{outTag}.fits"
 
 #%% =============================================================================
 # Load AO system and compute key parameters
-ao = aoSystem(inputFile)
+# path_root lets P3 find the auxiliary files referenced as 'tiptop/data/...' in the .ini (pupil, etc.)
+tiptop_root = os.path.dirname(tiptop_path)
+ao = aoSystem(inputFile, path_root=tiptop_root)
 wvl = ao.src.wvl[0]  # Science wavelength
 rad2mas = 3600 * 180 * 1000 / np.pi # Convert radians to milliarcseconds
 pixel_scale_mas = ao.cam.psInMas
@@ -43,14 +52,14 @@ sampRef = wvl * rad2mas / (pixel_scale_mas*2*ao.tel.R) # Sampling reference
 
 #%% =============================================================================
 # Load FITS file and extract PSFs and metadata
-hdul = fits.open(path_out + outTag + '.fits')
+hdul = fits.open(outputFile)
 
 # Extract header and map dictionary
 header = hdul[0].header 
 map_dictionary = hdr2map(header)
 
 # Extract SR and FWHM values from header
-psf = hdul[1].data
+psf = hdul[1].data  # shape (Nsrc, N, N) for one wavelength, (Nwvl, Nsrc, N, N) for several
 psf_header = hdul[1].header 
 n_psf = len(psf)
 
@@ -135,4 +144,4 @@ plt.title('PSF Profiles', fontsize=14)
 plt.grid(True, which='both', linestyle='--', linewidth=0.5, color='gray', alpha=0.7)
 plt.legend(loc='lower left',  fontsize=10, ncol=2)
 plt.tight_layout()
-plt.show()
+plt.show()

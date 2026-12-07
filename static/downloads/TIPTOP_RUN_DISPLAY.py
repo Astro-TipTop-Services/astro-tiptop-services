@@ -26,8 +26,8 @@ os.chdir(tiptop_path)
 path_in = "perfTest/"  # relative to TIPTOP_ROOT (because of chdir)
 path_out = "/my_path_to_SimOutputs/" # Use an absolute path if you want outputs to be saved outside the TIPTOP root
 
-file_in = "ERIS_SCAO_NGS"  # Name of the input parameter file (without extension)
-file_out = "ERIS_SCAO_NGS" # Name to use for the output files
+file_in = "ERIS"   # Name of the input parameter file (without extension): ERIS SCAO, one NGS on axis
+file_out = "ERIS"  # Name to use for the output file (without extension)
 
 #%% Run the TIPTOP simulation
 overallSimulation(path_in, file_in, 
@@ -36,7 +36,7 @@ overallSimulation(path_in, file_in,
 #%% Open the resulting FITS file and extract data 
 hdul = fits.open(path_out + file_out + '.fits')
 hdul.info()
-psf_ao = hdul[1].data[0,...] # AO-corrected PSF
+psf_ao = hdul[1].data[0,...] # AO-corrected PSF of source 0 (cube shape: (Nsrc, N, N) for one wavelength)
 psf_turb = hdul[2].data      # Seeing-limited PSF
 psf_dl = hdul[3].data        # Diffraction-limited PSF
 # Load PSF profiles (can be in HDU 4 or 5 depending on save options)
@@ -50,8 +50,8 @@ hdul.close()
 # Extract useful parameters
 wvl = float(psf_header.get("WL_NM"))       # Wavelength in nm
 pix_mas = float(psf_header.get("PIX_MAS")) # Pixel scale in milliarcseconds
-sr = psf_header.get(f"{"SR"}{0:04d}")      # Strehl ratio
-fwhm = psf_header.get(f"{"FWHM"}{0:04d}")  # FWHM in milliarcsecond
+sr = psf_header.get("SR0000")              # Strehl ratio of source 0
+fwhm = psf_header.get("FWHM0000")          # FWHM of source 0 in milliarcseconds
 
 # Print key metrics
 print("Pixel scale [mas]:", pix_mas)

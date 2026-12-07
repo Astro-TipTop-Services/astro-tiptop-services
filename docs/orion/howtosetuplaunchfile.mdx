@@ -39,7 +39,7 @@ A detailed documentation on the `overallSimulation` function is available [**bel
 
 <div style={{ textAlign: "justify" }}>
 Below is an example of a more advanced launch script (suitable for <span style={{ color: "rgb(30, 120, 255)" }}>**a single science source**</span>).
-It **runs a simulation** for the [**ERIS instrument**](/docs/orion/aoinstruments#eris) and 
+It **runs a simulation** for the [**ERIS instrument**](/docs/orion/aoinstruments#eris) (`perfTest/ERIS.ini`: SCAO with one on-axis NGS) and 
 **extracts key outputs**, including **PSFs** and **performance metrics** (e.g., Strehl Ratio (SR), 
 Full Width at Half Maximum (FWHM)) from the output FITS file (see [**Simulation Output**](/docs/orion/howtosetuplaunchfile#simulation_output) below). 
 It also generates log-scaled intensity plots of the **AO PSF**, **diffraction limited PSF**, and **seeing limited PSF**, as well as a log-scaled **radial profile plot**.<br/>
@@ -78,24 +78,23 @@ The full example script is available for download
     path_in = "perfTest/"  # relative to TIPTOP_ROOT (because of chdir)
     path_out = "/my_path_to_SimOutputs/" # Use an absolute path if you want outputs to be saved outside the TIPTOP root
 
-    file_in = "ERIS_SCAO_NGS"  # Name of the input parameter file (without extension)
-    file_out = "ERIS_SCAO_NGS" # Name to use for the output files
+    file_in = "ERIS"   # Name of the input parameter file (without extension): ERIS SCAO, one NGS on axis
+    file_out = "ERIS"  # Name to use for the output file (without extension)
 
     #%% Run the TIPTOP simulation
     overallSimulation(path_in, file_in, 
-                    path_out, file_out)
-
+                      path_out, file_out)
 
     #%% Open the resulting FITS file and extract data 
     hdul = fits.open(path_out + file_out + '.fits')
     hdul.info()
-    psf_ao = hdul[1].data[0,...] # AO-corrected PSF
+    psf_ao = hdul[1].data[0,...] # AO-corrected PSF of source 0 (cube shape: (Nsrc, N, N) for one wavelength)
     psf_turb = hdul[2].data      # Seeing-limited PSF
     psf_dl = hdul[3].data        # Diffraction-limited PSF
     # Load PSF profiles (can be in HDU 4 or 5 depending on save options)
     header4 = hdul[4].header
     profiles = hdul[4].data if header4.get('CONTENT') == 'Final PSFs profiles' else hdul[5].data
-        
+
     psf_header = hdul[1].header  # FITS header for metadata
 
     hdul.close()
@@ -103,8 +102,8 @@ The full example script is available for download
     # Extract useful parameters
     wvl = float(psf_header.get("WL_NM"))       # Wavelength in nm
     pix_mas = float(psf_header.get("PIX_MAS")) # Pixel scale in milliarcseconds
-    sr = psf_header.get(f"{"SR"}{0:04d}")      # Strehl ratio
-    fwhm = psf_header.get(f"{"FWHM"}{0:04d}")  # FWHM in milliarcseconds
+    sr = psf_header.get("SR0000")              # Strehl ratio of source 0
+    fwhm = psf_header.get("FWHM0000")          # FWHM of source 0 in milliarcseconds
 
     # Print key metrics
     print("Pixel scale [mas]:", pix_mas)
@@ -135,7 +134,7 @@ The full example script is available for download
         """Plot a PSF in a given subplot position."""
         plt.subplot(1, 3, position)
         plt.imshow(psf, norm=norm, cmap='Spectral_r',
-                extent=[axis[0], axis[-1], axis[0], axis[-1]])
+                   extent=[axis[0], axis[-1], axis[0], axis[-1]])
         plt.title(title, pad=10)
         plt.xlabel('[arcsec]')
         if position == 1:
@@ -171,7 +170,7 @@ The full example script is available for download
 <div style={{ textAlign: "justify" }}>
 Below is an example of a more complete display script (suitable for <span style={{ color: "rgb(30, 120, 255)" }}>**multiple science sources**</span>).
 It **loads the generated FITS file** obtained after running TipTop — in this case, for the 
-[**MORFEO instrument**](/docs/orion/aoinstruments#morfeo). It extracts the **PSFs** and **performance 
+[**MORFEO instrument**](/docs/orion/aoinstruments#morfeo) (`perfTest/MORFEO.ini`, run first with `overallSimulation("perfTest/", "MORFEO", path_out, "MORFEO")`). It extracts the **PSFs** and **performance 
 metrics** such as Strehl Ratio (SR) and Full Width at Half Maximum (FWHM), for each science source. 
 It also recomputes SR and FWHM from the PSF data to enable consistency checks with the stored header 
 values. <br/>
@@ -190,14 +189,22 @@ download="TIPTOP_DISPLAY.py">**here**<span style={{ fontSize: '1.5em' }}>📥</s
     Created on Wed Jul 09 10:50:35 2025
     Display multiple AO PSFs in a grid
 
+    Reads the FITS file written by a previous TIPTOP run
+    (e.g. overallSimulation("perfTest/", "MORFEO", path_out, "MORFEO")).
+
     @author: astro-tiptop-services
     """
 
     #%% =============================================================================
     # Import necessary libraries
-    from tiptop.tiptop import *
+    import numpy as np
+    from astropy.io import fits
+    from p3.aoSystem.aoSystem import aoSystem
+    from p3.aoSystem import FourierUtils
+    from tiptop.tiptopUtils import hdr2map
     import matplotlib.pyplot as plt
     import matplotlib.colors as mcolors
+
     import os
 
     #%% 💡Set working directory to TIPTOP root (optional)
@@ -222,7 +229,9 @@ download="TIPTOP_DISPLAY.py">**here**<span style={{ fontSize: '1.5em' }}>📥</s
 
     #%% =============================================================================
     # Load AO system and compute key parameters
-    ao = aoSystem(inputFile)
+    # path_root lets P3 find the auxiliary files referenced as 'tiptop/data/...' in the .ini (pupil, etc.)
+    tiptop_root = os.path.dirname(tiptop_path)
+    ao = aoSystem(inputFile, path_root=tiptop_root)
     wvl = ao.src.wvl[0]  # Science wavelength
     rad2mas = 3600 * 180 * 1000 / np.pi # Convert radians to milliarcseconds
     pixel_scale_mas = ao.cam.psInMas
@@ -230,14 +239,14 @@ download="TIPTOP_DISPLAY.py">**here**<span style={{ fontSize: '1.5em' }}>📥</s
 
     #%% =============================================================================
     # Load FITS file and extract PSFs and metadata
-    hdul = fits.open(path_out + outTag + '.fits')
+    hdul = fits.open(outputFile)
 
     # Extract header and map dictionary
     header = hdul[0].header 
     map_dictionary = hdr2map(header)
 
     # Extract SR and FWHM values from header
-    psf = hdul[1].data
+    psf = hdul[1].data  # shape (Nsrc, N, N) for one wavelength, (Nwvl, Nsrc, N, N) for several
     psf_header = hdul[1].header 
     n_psf = len(psf)
 
@@ -350,7 +359,8 @@ The FITS file contains multiple HDUs (Header/Data Units), each storing different
 - **HDU 0 – PRIMARY**<br/>
     Contains metadata about the simulation, the instrument, and observational parameters. It does not contain image data but provides essential contextual information.
 - **HDU 1 – AO-Corrected PSF**<br/>
-    Stores the cube of AO-corrected PSFs as a multi-dimensional image array with dimensions (`FieldOfView`, `FieldOfView`, `Nsrc`, `Nwvl`), where `FieldOfView` corresponds to the camera's field of view in pixels as defined in the `[sensor_science]` section of your `.ini` file, `Nsrc` is the number of science sources, and `Nwvl` is the number of wavelengths specified in the `Wavelength` parameter of the `[sources_science]` section.
+    Stores the cube of AO-corrected PSFs as a multi-dimensional image array with dimensions (`FieldOfView`, `FieldOfView`, `Nsrc`, `Nwvl`) in FITS order, where `FieldOfView` corresponds to the camera's field of view in pixels as defined in the `[sensor_science]` section of your `.ini` file, `Nsrc` is the number of science sources, and `Nwvl` is the number of wavelengths specified in the `Wavelength` parameter of the `[sources_science]` section.<br/>
+    ✏️ Read with `astropy`, the NumPy array has the reverse order: `(Nwvl, Nsrc, N, N)`, or `(Nsrc, N, N)` with a single wavelength (so `hdul[1].data[i]` is the PSF of source `i` in that case). The header holds the wavelength (`WL_NM`, or `WL_NM000`, `WL_NM001`… with several wavelengths), the pixel scale (`PIX_MAS`) and, by default, `SR0000`, `FWHM0000`… for each PSF.
 - **HDU 2 – Seeing-Limited PSF** <br/>
     Contains the seeing-limited (open-loop) PSF in a 2D image array of size (`FieldOfView`, `FieldOfView`).
 - **HDU 3 – Diffraction-Limited PSF**<br/>
@@ -413,7 +423,7 @@ psf_ao   = sim.cubeResultsArray   # AO-corrected PSF(s)  — numpy array
 psf_ol   = sim.psf_ol_array       # Seeing-limited PSF   — numpy array
 psf_dl   = sim.psf_dl_array       # Diffraction-limited PSF — numpy array
 profiles = sim.psf1d_data         # PSF radial profiles  — numpy array
-psd      = cpuArray(sim.PSD)      # PSD (may be on GPU if CuPy is used)
+psd      = cpuArray(sim.PSD)      # PSD (may be on GPU if CuPy is used; a list of arrays with exactMultiWavelengthPSD=True and several wavelengths)
 
 # 5) Extract useful parameters
 wvl     = sim.wvl       # Wavelength(s) in m
@@ -436,7 +446,7 @@ print("EE:", ee)
 
 ## 📍 Parameter sweep without re-reading the `.ini` file {#param-sweep}
 
-Since v1.5.1, `baseSimulation` passes its internal config dictionary (`my_data_map`) directly to P3 and MASTSEL on each run. This means you can modify any parameter in memory between calls — no file I/O on each iteration. Before v1.5.1, `fourierModel` re-read the `.ini` file on every call, so a clean in-memory sweep was not possible.
+Since v1.5.1, `baseSimulation` passes its internal config dictionary (`my_data_map`) directly to P3 and MASTSEL on each run. This means you can modify most parameters in memory between calls — no file I/O on each iteration. Before v1.5.1, `fourierModel` re-read the `.ini` file on every call, so a clean in-memory sweep was not possible.
 
 <details>
   <summary><strong>Example: telescope zenith angle sweep using `my_data_map`</strong></summary>
@@ -476,12 +486,14 @@ for za in zenith_angles:
 
 </details>
 
-The same pattern works for any parameter in `my_data_map`, for example `sim.my_data_map['atmosphere']['Seeing']` or `sim.my_data_map['sources_HO']['NumberPhotons']`.
+The same pattern works for the atmosphere, AO-system and guide-star parameters, for example `sim.my_data_map['atmosphere']['Seeing']` or `sim.my_data_map['sources_HO']['NumberPhotons']`.
+
+⚠️ **Exception — quantities fixed when `baseSimulation` is created.** The science `Wavelength` and the science source positions (`Zenith`, `Azimuth` in `[sources_science]`), the `PixelScale` and `FieldOfView` of `[sensor_science]`, and the derived sampling are read once by the constructor (`sim.wvl`, `sim.psInMas`, …). Changing them in `my_data_map` afterwards does **not** raise an error but gives inconsistent results (e.g. a PSF computed for one wavelength but labelled and sampled for another). To change one of these, create a new `baseSimulation` object (you can still write the modified dictionary to a temporary `.ini` file, or keep one `.ini` per configuration).
 
 ## 📍 Class `baseSimulation` — constructor parameters {#baseSimulation}
 
 ```python
-sim = baseSimulation(path2param, parametersFile, outputDir, outputFile, doConvolve=True, doPlot=False, 
+sim = baseSimulation(path, parametersFile, outputDir, outputFile, doConvolve=True, doPlot=False, 
                      addSrAndFwhm=True, verbose=False, getHoErrorBreakDown=False,
                      savePSDs=False, ensquaredEnergy=False, eeRadiusInMas=50,
                      exactMultiWavelengthPSD=False)
@@ -490,19 +502,19 @@ sim = baseSimulation(path2param, parametersFile, outputDir, outputFile, doConvol
 <details>
   <summary><strong>Parameters:</strong></summary>
 
-- **path2param** (_str_, required) — Path to the folder containing the parameter file.
+- **path** (_str_, required) — Path to the folder containing the parameter file.
 - **parametersFile** (_str_, required) — Name of the parameter file without the extension.
 - **outputDir** (_str_, required) — Path to the folder where output files will be written (used when `sim.saveResults()` is called).
 - **outputFile** (_str_, required) — Prefix for output files (`.fits`, `.json`) when saving.
-- **doConvolve** (_bool_, optional, default: `True`) — If `True`, uses the natural convolution operation.
+- **doConvolve** (_bool_, optional, default: `True`) — If `True` and the LO part is enabled, convolves the HO PSFs with the LO residual (tip/tilt) kernel of each direction. If `False`, the HO PSFs are returned without this convolution.
 - **doPlot** (_bool_, optional, default: `False`) — If `True`, displays the PSFs after the simulation.
 - **addSrAndFwhm** (_bool_, optional, default: `True`) — Adds SR, FWHM, and EE within `eeRadiusInMas` to the FITS header for each PSF.
 - **verbose** (_bool_, optional, default: `False`) — If `True`, prints all messages.
-- **getHoErrorBreakDown** (_bool_, optional, default: `False`) — If `True`, computes the HO error breakdown.
+- **getHoErrorBreakDown** (_bool_, optional, default: `False`) — If `True`, computes the HO error breakdown (it is printed only if `verbose=True`).
 - **savePSDs** (_bool_, optional, default: `False`) — If `True`, saves the PSD in the output FITS file.
 - **ensquaredEnergy** (_bool_, optional, default: `False`) — If `True`, computes ensquared energy instead of encircled energy.
 - **eeRadiusInMas** (_float_, optional, default: `50`) — Radius in mas for the encircled energy computation (if `ensquaredEnergy=True`, this is half the side of the square).
-- **exactMultiWavelengthPSD** (_bool_, optional, default: `False`) — One exact PSD grid per science wavelength (see [`overallSimulation`](#overallSimulation)). _Since TipTop v1.6.0._
+- **exactMultiWavelengthPSD** (_bool_, optional, default: `False`) — One exact PSD grid per science wavelength (see [`overallSimulation`](#overallSimulation)). _Since TipTop v1.5.2._
 </details> 
 
 ## 📍 OverallSimulation function documentation {#overallSimulation}
@@ -515,13 +527,13 @@ The function accepts several optional arguments to enable or disable specific fe
 
 - **path2param** (_str_, required) — Path to the folder containing the parameter file.
 
-- **paramFileName** (_str_, required) — Name of the parameter file without the extension.
+- **parametersFile** (_str_, required) — Name of the parameter file without the extension.
 
 - **outputDir** (_str_, required) — Path to the folder in which to write the output.
 
 - **outputFile** (_str_, required) — Prefix for output files (`.fits`, `.json`) when saving.
 
-- **doConvolve** (_bool_, optional, default: `True`) — If `True`, uses the natural convolution operation.
+- **doConvolve** (_bool_, optional, default: `True`) — If `True` and the LO part is enabled, convolves the HO PSFs with the LO residual (tip/tilt) kernel of each direction. If `False`, the HO PSFs are returned without this convolution.
 
 - **doPlot** (_bool_, optional, default: `False`) — If `True`, displays the result in Python after the simulation.
 
@@ -533,7 +545,7 @@ The function accepts several optional arguments to enable or disable specific fe
 
 - **addSrAndFwhm** (_bool_, optional, default: `True`) — Adds SR, FWHM, and EE within `eeRadiusInMas` to the FITS header for each PSF.
 
-- **getHoErrorBreakDown** (_bool_, optional, default: `False`) — If `True`, computes HO error breakdown (`verbose` must also be `True`).
+- **getHoErrorBreakDown** (_bool_, optional, default: `False`) — If `True`, computes the HO error breakdown (it is printed only if `verbose=True`).
 
 - **ensquaredEnergy** (_bool_, optional, default: `False`) — If `True`, computes ensquared energy instead of encircled energy.
 
@@ -545,7 +557,7 @@ The function accepts several optional arguments to enable or disable specific fe
 
 - **gpuIndex** (_int_, optional, default: `0`) — Target GPU device index.
 
-- **exactMultiWavelengthPSD** (_bool_, optional, default: `False`) — With more than one science wavelength, computes one exact PSD grid per wavelength, so that each PSF is identical to a single-wavelength run. If `False`, all wavelengths share one approximate grid. Memory and computing time grow roughly with the number of wavelengths, since the HO PSD (reconstructor and controller included) is computed once per wavelength. _Since TipTop v1.6.0._
+- **exactMultiWavelengthPSD** (_bool_, optional, default: `False`) — With more than one science wavelength, computes one exact PSD grid per wavelength, so that each PSF is much closer to the corresponding single-wavelength run (in our tests, within about 1 % in normalised L1 difference, versus 8–10 % with the shared grid). If `False`, all wavelengths share one approximate grid. Memory and computing time grow roughly with the number of wavelengths, since the HO PSD (reconstructor and controller included) is computed once per wavelength. _Since TipTop v1.6.0._
 
 ⚠️ **Note:** If `returnMetrics=True` or `returnRes=True`, no FITS file is written.
 

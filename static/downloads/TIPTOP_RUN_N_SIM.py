@@ -13,13 +13,19 @@ import configparser
 from itertools import product
 import os
 
+#%% 💡Set working directory to TIPTOP root (optional)
+import tiptop
+tiptop_path = os.path.dirname(tiptop.__file__)
+print(f"Directory of 'tiptop' is: {tiptop_path}")
+os.chdir(tiptop_path)
+
 #%% =============================================================================
 # === File Paths ===
 #💡 Adapt these paths to your environment
-inputDir = "../MICADO/"   # Folder containing the .ini parameter file
+inputDir = "perfTest/"    # Folder containing the .ini parameter file (relative to TIPTOP_ROOT because of chdir)
 inTag = "MICADO_SCAO"     # Name of the input parameter file (without extension)
-outputDir = "./"          # Folder where the output FITS files will be saved 
-tempDir = inputDir        # Temporary folder for modified .ini files
+outputDir = "/my_path_to_SimOutputs/"  # Folder where the output FITS files will be saved
+tempDir = outputDir       # Folder for the temporary modified .ini file
 tempName = 'file_temp'    # Name of the temporary file
 
 # Construct the full path to the input and temporary config files
@@ -53,25 +59,25 @@ param_values = [vals for _, _, vals in param_sweep]
 
 # Generate all combinations
 for combo in product(*param_values):
-    # Update .ini with current parameter values
+    # Update the configuration with ALL parameter values of this combination
     for (section, key, _), value in zip(param_sweep, combo):
-        parser.set(section, key, str(value))
-              
-        # Write updated config to temporary .ini file
-        with open(tempFile, "w") as configfile:
-            parser.write(configfile)
-        
-        # Build output file tag
-        tag_parts = [f"{name.split('.')[-1]}{val:.2f}" for name, val in zip(param_names, combo)]
-        tag = f"{outTagBase}_{'_'.join(tag_parts)}"
-        
-        print(f"🔄 Running simulation with: {dict(zip(param_names, combo))}")
-        
-        # Run TipTop simulation
-        overallSimulation(
-            path2param=tempDir,
-            parametersFile=tempName,
-            outputDir=outputDir,
-            outputFile=tag,
-            addSrAndFwhm=True
-        )
+        parser.set(section, key, str(float(value)))
+
+    # Write updated config to temporary .ini file (once per combination)
+    with open(tempFile, "w") as configfile:
+        parser.write(configfile)
+
+    # Build output file tag
+    tag_parts = [f"{name.split('.')[-1]}{val:.2f}" for name, val in zip(param_names, combo)]
+    tag = f"{outTagBase}_{'_'.join(tag_parts)}"
+
+    print(f"🔄 Running simulation with: { {n: float(v) for n, v in zip(param_names, combo)} }")
+
+    # Run TipTop simulation (once per combination)
+    overallSimulation(
+        path2param=tempDir,
+        parametersFile=tempName,
+        outputDir=outputDir,
+        outputFile=tag,
+        addSrAndFwhm=True
+    )
